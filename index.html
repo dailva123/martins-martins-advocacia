@@ -681,7 +681,7 @@ nav a{white-space:nowrap}
   </div>
   <div>
     <a class="canal" href="#contato" data-acao="zap"><i>✆</i><div><b>WhatsApp</b><span>(19) 99246-9619</span></div></a>
-    <a class="canal" href="#contato" data-acao="msg"><i>✉</i><div><b>E-mail</b><span>A informar</span></div></a>
+    <a class="canal" href="#contato" data-acao="msg"><i>✉</i><div><b>E-mail</b><span>stella_m.p@hotmail.com</span></div></a>
     <a class="canal" href="#contato" data-acao="end"><i>⌖</i><div><b>Endereço</b><span>A informar</span></div></a>
     <a class="canal" href="#contato" data-acao="redes"><i>◎</i><div><b>Redes sociais</b><span>Instagram · Facebook · LinkedIn</span></div></a>
   </div>
@@ -895,6 +895,7 @@ function portal(k){document.querySelectorAll('#abasPortal button').forEach(funct
 
 /* ===== janelas e botões ===== */
 var ZAP='5519992469619'; // WhatsApp do escritório
+var ZAP_TRIAGEM='5519994369689'; // triagem: Dra. Stella
 function zapDe(){return ZAP}
 var ZAP_STELLA=ZAP;
 function abre(h){$('modC').innerHTML=h;$('mod').hidden=false;document.body.style.overflow='hidden';var f=$('modC').querySelector('input,button');if(f)try{f.focus()}catch(e){}}
@@ -988,7 +989,7 @@ function fim(){
     if(D.obs)fala(D.obs);
     bot(['Agora é só escolher como prefere seguir. Se tiver documentos, você pode mandar direto na conversa do WhatsApp. A advogada analisa o caso e te orienta.'],function(){
       O.innerHTML='';var txt='TRIAGEM '+String(D.area||'').toUpperCase()+'\nOlá! Fiz a triagem pelo site do escritório Martins & Martins.\n'+linhas().map(function(x){return x[0]+': '+x[1]}).join('\n');
-      var a=document.createElement('a');a.className='pri';a.textContent='Enviar pelo WhatsApp';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+zapDe(D.tipo==='Empresa')+'?text='+encodeURIComponent(txt);O.appendChild(a);
+      var a=document.createElement('a');a.className='pri';a.textContent='Enviar pelo WhatsApp';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+ZAP_TRIAGEM+'?text='+encodeURIComponent(txt);O.appendChild(a);
       var b1=document.createElement('button');b1.type='button';b1.textContent='Agendar atendimento';b1.onclick=function(){fechar();agendar(D.tipo==='Empresa'?'Para minha empresa':(D.assunto==='Aposentadoria ou INSS'?'Aposentadoria e INSS':'Direitos do trabalhador'))};O.appendChild(b1);
       var b2=document.createElement('button');b2.type='button';b2.textContent='Recomeçar';b2.onclick=comeca;O.appendChild(b2);
     })})}

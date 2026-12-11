@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ligar o Google Drive | Martins &amp; Martins Advocacia</title>
+<style>
+body{margin:0;background:#0F0F0F;color:#F1ECE3;font:16px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+h1{color:#C6A66B;font-size:26px;margin:0 0 6px}
+p.sub{color:#B5AEA2;margin:0 0 26px}
+ol{padding:0;margin:0;list-style:none;counter-reset:p}
+li{counter-increment:p;background:#1C1C1C;border:1px solid #2a2a2a;border-radius:14px;padding:16px 18px 16px 62px;margin:0 0 12px;position:relative}
+li:before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:#C6A66B;color:#111;font-weight:700;display:flex;align-items:center;justify-content:center}
+b{color:#fff} .g{color:#C6A66B}
+.btn{display:inline-block;background:#C6A66B;color:#111;border:0;border-radius:10px;padding:10px 18px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;margin-top:8px}
+.ok{color:#8fd18f;margin-left:10px;display:none}
+.aviso{background:#2a2412;border:1px solid #98733A;border-radius:12px;padding:12px 14px;margin-top:8px;color:#e9dcc0;font-size:15px}
+details{margin-top:8px} pre{white-space:pre-wrap;font-size:12px;background:#111;border-radius:8px;padding:10px;max-height:240px;overflow:auto;color:#cfc8bb}
+.rod{color:#7d776d;font-size:13px;text-align:center;margin-top:30px} .rod em{color:#C6A66B;font-style:normal}
+</style></head><body><div class="w">
+<h1>Ligar o seu Google Drive</h1>
+<p class="sub">Faça no computador, já entrada na sua conta Google. Leva uns 3 minutos e você não precisa passar senha para ninguém. Os documentos dos clientes ficam no <b>seu</b> Drive.</p>
+<ol>
+<li>Abra <a class="g" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">este link</a>. Se pedir, entre com a sua conta Google (o seu Hotmail).</li>
+<li>Clique no botão abaixo para copiar o código.<br>
+<button class="btn" id="cp">Copiar código</button><span class="ok" id="okm">Copiado!</span>
+<details><summary class="g">Ver o código</summary><pre id="code">/**
+ * Martins &amp; Martins Advocacia - envio de documentos da Área do cliente para o Google Drive.
+ * Desenvolvido pela DayIA.
+ *
+ * Este código fica na conta Google do escritório. O site manda o arquivo para cá,
+ * e ele é salvo na pasta &quot;Área do cliente - Documentos&quot;, com uma pasta para cada cliente.
+ * Só aceita envios de clientes com login válido na Área do cliente.
+ */
+
+var FIREBASE_API_KEY = &#x27;AIzaSyAkIKRhji4ApgXIcbykZG6FCpF89Kj-Da8&#x27;;
+var PASTA_PRINCIPAL = &#x27;Área do cliente - Documentos&#x27;;
+var TAMANHO_MAXIMO = 25 * 1024 * 1024; // 25 MB
+
+function doGet() {
+  return resposta({ ok: true, msg: &#x27;Envio de documentos ativo.&#x27; });
+}
+
+function doPost(e) {
+  try {
+    var dados = JSON.parse(e.postData.contents);
+
+    // 1. Confere se quem está enviando fez login na Área do cliente
+    var usuario = conferirLogin(dados.token);
+    if (!usuario) return resposta({ ok: false, erro: &#x27;Login inválido. Entre de novo na Área do cliente.&#x27; });
+
+    // 2. Confere o arquivo
+    var bytes = Utilities.base64Decode(dados.arquivo);
+    if (bytes.length &gt; TAMANHO_MAXIMO) return resposta({ ok: false, erro: &#x27;Arquivo muito grande (máximo 25 MB).&#x27; });
+
+    // 3. Salva na pasta do cliente
+    var nomeCliente = (dados.nomeCliente || usuario.email || &#x27;Cliente&#x27;).toString().slice(0, 80);
+    var pastaCliente = pastaDoCliente(nomeCliente + &#x27; (&#x27; + usuario.email + &#x27;)&#x27;);
+    var data = Utilities.formatDate(new Date(), &#x27;America/Sao_Paulo&#x27;, &#x27;yyyy-MM-dd HH-mm&#x27;);
+    var nomeArquivo = data + &#x27; &#x27; + (dados.nomeArquivo || &#x27;documento&#x27;).toString().slice(0, 120);
+    var blob = Utilities.newBlob(bytes, dados.tipo || &#x27;application/octet-stream&#x27;, nomeArquivo);
+    var arquivo = pastaCliente.createFile(blob);
+    if (dados.descricao) arquivo.setDescription(dados.descricao.toString().slice(0, 500));
+
+    return resposta({ ok: true, nome: nomeArquivo });
+  } catch (err) {
+    return resposta({ ok: false, erro: &#x27;Não foi possível enviar agora. Tente de novo.&#x27; });
+  }
+}
+
+function conferirLogin(token) {
+  if (!token) return null;
+  var r = UrlFetchApp.fetch(&#x27;https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=&#x27; + FIREBASE_API_KEY, {
+    method: &#x27;post&#x27;,
+    contentType: &#x27;application/json&#x27;,
+    payload: JSON.stringify({ idToken: token }),
+    muteHttpExceptions: true
+  });
+  if (r.getResponseCode() !== 200) return null;
+  var u = JSON.parse(r.getContentText()).users;
+  return (u &amp;&amp; u.length) ? { uid: u[0].localId, email: u[0].email } : null;
+}
+
+function pastaPrincipal() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty(&#x27;PASTA_ID&#x27;);
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  var it = DriveApp.getFoldersByName(PASTA_PRINCIPAL);
+  var pasta = it.hasNext() ? it.next() : DriveApp.createFolder(PASTA_PRINCIPAL);
+  props.setProperty(&#x27;PASTA_ID&#x27;, pasta.getId());
+  return pasta;
+}
+
+function pastaDoCliente(nome) {
+  var raiz = pastaPrincipal();
+  var it = raiz.getFoldersByName(nome);
+  return it.hasNext() ? it.next() : raiz.createFolder(nome);
+}
+
+function resposta(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Rode esta função uma vez para criar a pasta e liberar a permissão. */
+function configurar() {
+  pastaPrincipal();
+  UrlFetchApp.fetch(&#x27;https://www.google.com&#x27;, { muteHttpExceptions: true });
+}
+</pre></details></li>
+<li>Na tela que abriu, <b>apague tudo</b> o que estiver escrito e <b>cole</b> (Ctrl + V). Depois clique no <b>disquete</b> para salvar.</li>
+<li>Clique no botão azul <b>Implantar</b> (lá em cima, à direita) e depois em <b>Nova implantação</b>.</li>
+<li>Clique na <b>engrenagem</b> ao lado de "Selecione o tipo" e escolha <b>App da Web</b>.</li>
+<li>Em <b>"Quem pode acessar"</b>, escolha <b>Qualquer pessoa</b>. Depois clique em <b>Implantar</b>.</li>
+<li>Clique em <b>Autorizar acesso</b> e escolha a sua conta. Depois clique em <b>Permitir</b>.
+<div class="aviso">Se aparecer <b>"O Google não verificou este app"</b>, é normal: o app foi criado por você mesma e não está publicado na loja do Google. Clique em <b>Avançado</b> e depois em <b>Acessar Projeto sem título</b>.</div></li>
+<li>Vai aparecer um link em <b>"App da Web"</b>, que termina em <b>/exec</b>. Clique em <b>Copiar</b> e mande esse link para a Day pelo WhatsApp. Pronto!</li>
+</ol>
+<p class="rod">Desenvolvido por <b>Day</b><em>IA</em></p>
+</div>
+<script>
+document.getElementById('cp').onclick=function(){
+ var t=document.getElementById('code').textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}).finally(function(){document.getElementById('okm').style.display='inline';});
+};
+</script></body></html>

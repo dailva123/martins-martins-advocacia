@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Martins &amp; Martins Advocacia · Direito Trabalhista e Previdenciário</title>
+<meta name="description" content="Direito Trabalhista e Previdenciário para você e para a sua empresa. Simuladores, atendimento humanizado e acompanhamento do seu caso.">
+<meta name="theme-color" content="#121212">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#121212;--preto2:#1B1A18;--preto3:#24221F;--ouro:#C6A66B;--ouro2:#C6A66B;--ouroEsc:#98733A;--claro:#F6F3EE;--claro2:#EFEAE2;--branco:#fff;--tx:#262626;--mut:#6E6A64;--linha:#E4DDD2;--linhaE:#3A3631;--ok:#4E7D5B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Montserrat,system-ui,sans-serif;color:var(--tx);background:var(--claro);font-variant-numeric:lining-nums}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.c{max-width:1140px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.18;margin:0}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);font-weight:600}
+.sec{padding:84px 0}
+.sec h2{font-size:clamp(28px,4vw,40px);margin:10px 0 14px}
+.lead{color:var(--mut);max-width:640px;margin:0 0 34px}
+.escuro{background:var(--preto);color:#ECE7DF}
+.escuro .lead{color:#A9A296}
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(18,18,18,.96);backdrop-filter:blur(8px);border-bottom:1px solid #2A2723}
+.top{display:flex;align-items:center;gap:20px;height:72px}
+.marca{text-decoration:none;color:var(--ouro);line-height:1.05;flex:none}
+.marca b{display:block;font:600 19px Montserrat,sans-serif;letter-spacing:.06em}
+.marca small{display:block;font-size:10px;letter-spacing:.42em;color:var(--ouro2)}
+nav{margin-left:auto;display:flex;gap:22px;font-size:13.5px}
+nav a{text-decoration:none;color:#CFC8BC}
+nav a:hover{color:var(--ouro2)}
+nav a.cli{border:1px solid var(--ouro);color:var(--ouro2);padding:7px 14px;border-radius:999px}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--linhaE);color:#ddd;border-radius:10px;padding:8px 11px;cursor:pointer}
+@media (max-width:1140px){nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--preto);border-bottom:1px solid #2A2723;padding:8px 22px 18px}nav.aberto{display:flex}nav a{padding:12px 0;border-bottom:1px solid #26231F}nav a.cli{border:0;padding:12px 0;border-radius:0}.burger{display:block}}
+/* hero */
+.hero{background:radial-gradient(ellipse at 80% 0%,#2A2620 0%,var(--preto) 55%);color:#F1ECE4;padding:70px 0 64px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);margin:14px 0 18px;max-width:780px}
+.hero p.sub{color:#B9B2A6;max-width:560px;font-size:17px;margin:0 0 38px}
+.portas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.porta{display:block;text-decoration:none;border:1px solid #4A4237;border-radius:18px;padding:26px;background:linear-gradient(160deg,rgba(181,154,106,.08),rgba(181,154,106,0));transition:.25s}
+.porta:hover{border-color:var(--ouro);transform:translateY(-2px)}
+.porta .ic{font-size:26px}
+.porta h3{font-size:24px;color:#F3EEE6;margin:10px 0 6px}
+.porta p{margin:0 0 14px;color:#A9A296;font-size:14.5px}
+.porta .quem{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro2)}
+.porta .ir{color:var(--ouro);font-weight:600;font-size:14px}
+.ferr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.ferr a{text-decoration:none;border:1px solid #34302A;border-radius:14px;padding:16px;background:#191816;transition:.2s}
+.ferr a:hover{border-color:var(--ouroEsc)}
+.ferr b{display:block;color:#EEE8DE;font-size:14.5px;font-weight:600}
+.ferr span{font-size:12.5px;color:#958E82}
+.ferr i{font-style:normal;color:var(--ouro);font-size:18px}
+@media (max-width:820px){.portas{grid-template-columns:1fr}.ferr{grid-template-columns:1fr 1fr}}
+/* cards */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:980px){.grid4{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}}
+@media (max-width:640px){.grid4,.grid2{grid-template-columns:1fr}}
+.card{background:var(--branco);border:1px solid var(--linha);border-radius:18px;padding:24px}
+.card h3{font-size:20px;margin:6px 0 8px}
+.card p{margin:0;color:var(--mut);font-size:14.5px}
+.card .num{font:600 13px Montserrat;color:var(--ouro);letter-spacing:.12em}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+.card li{margin:3px 0}
+.sub-tit{display:flex;align-items:center;gap:12px;margin:38px 0 16px}
+.sub-tit h3{font-size:24px}
+.sub-tit span{flex:1;height:1px;background:var(--linha)}
+.resp-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);background:var(--claro2);border-radius:999px;padding:6px 14px;margin-bottom:6px}
+.resp-tag b{color:var(--tx)}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:p}
+.passos div{border-top:2px solid var(--ouro);padding-top:14px}
+.passos b{display:block;font-family:'Playfair Display';font-size:19px;font-weight:500}
+.passos span{color:var(--mut);font-size:14.5px}
+.passos small{display:block;font:600 12px Montserrat;color:var(--ouro);letter-spacing:.12em;margin-bottom:4px}
+@media (max-width:760px){.passos{grid-template-columns:1fr}}
+/* checklist empresa */
+.check{background:var(--preto2);color:#EDE8E0;border-radius:20px;padding:28px;margin-top:22px}
+.check h3{font-size:24px;color:#F3EEE6}
+.check p{color:#A9A296}
+.perg{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #2F2C27;font-size:14.5px}
+.sn{display:flex;gap:6px;flex:none}
+.sn button{border:1px solid #4A4237;background:transparent;color:#CFC8BC;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px}
+.sn button.on{background:var(--ouro);border-color:var(--ouro);color:#121212;font-weight:600}
+#chkRes{margin-top:16px;font-size:14.5px;color:#D9D2C6;min-height:24px}
+/* simuladores */
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.abas button{border:1px solid var(--linha);background:var(--branco);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;cursor:pointer;color:var(--mut)}
+.abas button.on{background:var(--preto);border-color:var(--preto);color:var(--ouro2)}
+.escuro .abas button{background:transparent;border-color:#4A4237;color:#CFC8BC}
+.escuro .abas button.on{background:var(--ouro);border-color:var(--ouro);color:#121212}
+.porta .ic svg{width:30px;height:30px;color:var(--ouro)}
+.sim[hidden]{display:none!important}
+.sim{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:start}
+@media (max-width:860px){.sim{grid-template-columns:1fr}}
+.form{background:var(--branco);border:1px solid var(--linha);border-radius:18px;padding:24px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.campos .full{grid-column:1/-1}
+@media (max-width:480px){.campos{grid-template-columns:1fr}}
+label{display:block;font-size:12.5px;font-weight:600;color:#4A463F;margin-bottom:5px}
+input,select{width:100%;border:1px solid var(--linha);border-radius:11px;padding:11px 12px;background:#FCFBF9;outline:none}
+input:focus,select:focus{border-color:var(--ouro);box-shadow:0 0 0 3px rgba(181,154,106,.18)}
+.dica{font-size:11.5px;color:var(--mut);margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font-weight:600;cursor:pointer;background:var(--preto);color:var(--ouro2);text-decoration:none;font-size:14.5px}
+.btn.ouro{background:var(--ouro);color:#121212}
+.btn.linha{background:transparent;border:1px solid currentColor}
+.resultado{background:var(--preto2);color:#ECE7DF;border-radius:18px;padding:24px;min-height:200px}
+.resultado h3{color:#F3EEE6;font-size:22px;margin-bottom:6px}
+.resultado .vazio{color:#8F887C;font-size:14.5px}
+.resultado table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.resultado td{padding:8px 0;border-bottom:1px solid #2F2C27}
+.resultado td.v{text-align:right;white-space:nowrap}
+.resultado tr.tot td{border-bottom:0;border-top:1px solid var(--ouro);color:var(--ouro2);font-weight:700;font-size:16px;padding-top:12px}
+.resultado .nota{font-size:12px;color:#8F887C;margin-top:14px;line-height:1.5}
+.regra{border:1px solid #34302A;border-radius:12px;padding:12px 14px;margin-top:10px}
+.regra b{display:block;color:#EEE8DE;font-size:14.5px}
+.regra .st{font-size:13px}
+.regra.ok{border-color:#3F5E47;background:rgba(78,125,91,.12)}
+.regra.ok .st{color:#9CCBA8}
+.regra .st.no{color:#D7B98A}
+.regra small{display:block;color:#958E82;font-size:12px;margin-top:2px}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.cmp div{border:1px solid #34302A;border-radius:12px;padding:12px}
+.cmp span{display:block;font-size:12px;color:#958E82}
+.cmp b{color:var(--ouro2);font-size:17px}
+@media (max-width:480px){.cmp{grid-template-columns:1fr}}
+.fale{margin-top:16px;padding-top:14px;border-top:1px solid #2F2C27;font-size:13.5px;color:#A9A296}
+.fale a{color:var(--ouro2);font-weight:600;text-decoration:none}
+/* portal */
+.portal{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center}
+@media (max-width:860px){.portal{grid-template-columns:1fr}}
+.tela{background:var(--branco);border-radius:22px;padding:22px;color:var(--tx);box-shadow:0 30px 60px rgba(0,0,0,.35);max-width:440px;width:100%;margin:0 auto}
+.tela .cab{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.tela .cab b{color:var(--tx)}
+.st-pill{background:#FBF3E3;color:#8C6A2A;border-radius:999px;padding:3px 10px;font-weight:600;font-size:12px}
+.tela h3{font-size:22px;margin:12px 0 2px}
+.atual{background:var(--claro);border-radius:14px;padding:12px 14px;margin:12px 0 14px;font-size:14px}
+.atual b{display:block}
+.trilha{list-style:none;margin:0;padding:0}
+.trilha li{position:relative;padding:0 0 16px 40px;font-size:14.5px}
+.trilha li:before{content:attr(data-n);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--claro2);color:var(--mut)}
+.trilha li:after{content:'';position:absolute;left:12.5px;top:28px;bottom:2px;width:1px;background:var(--linha)}
+.trilha li:last-child:after{display:none}
+.trilha li.ok:before{content:'✓';background:var(--ok);color:#fff}
+.trilha li.agora:before{background:var(--ouro);color:#121212}
+.trilha li small{display:block;color:var(--mut);font-size:12.5px}
+.trilha li small.orig{color:#9A8A6A;font-size:11.5px}
+.pend{border:1px solid var(--linha);padding:10px 12px;margin:4px 0 12px;font-size:13px}.pend b{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-bottom:2px}.pend span{display:block}
+.trilha li.agora b{color:var(--ouroEsc)}
+.tela .rod{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tela .rod span{border:1px solid var(--linha);border-radius:999px;padding:6px 12px;font-size:12.5px}
+.tela .upd{font-size:11.5px;color:var(--mut);margin-top:12px}
+.proc{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.proc small{display:block;color:var(--mut);font-size:12px}
+.lista-ok{list-style:none;padding:0;margin:18px 0 0}
+.lista-ok li{padding:6px 0 6px 28px;position:relative;color:#CFC8BC;font-size:15px}
+.lista-ok li:before{content:'—';position:absolute;left:0;color:var(--ouro)}
+/* advogadas */
+.adv{display:flex;gap:18px;align-items:flex-start}
+.foto{width:96px;height:120px;border-radius:14px;background:linear-gradient(160deg,#2A2620,#121212);display:grid;place-items:center;color:var(--ouro);font:500 30px 'Playfair Display';flex:none}
+.adv h3{font-size:24px}
+.adv .area{color:var(--ouroEsc);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 8px}
+.adv .oab{font-size:12.5px;color:var(--mut);margin-top:10px}
+/* contato */
+.contato{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+@media (max-width:860px){.contato{grid-template-columns:1fr}}
+.canal{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid #2F2C27;text-decoration:none}
+.canal i{font-style:normal;width:42px;height:42px;border-radius:50%;border:1px solid #4A4237;display:grid;place-items:center;color:var(--ouro);flex:none}
+.canal b{display:block;color:#EEE8DE;font-weight:600;font-size:15px}
+.canal span{font-size:13px;color:#958E82}
+footer{background:#0D0D0D;color:#8F887C;font-size:12.5px;padding:34px 0}
+footer .linha1{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .etica{margin-top:16px;line-height:1.6;max-width:820px}
+.dayia{display:inline;color:#8F887C;text-decoration:none;white-space:nowrap}
+.dayia em{font-style:normal;color:var(--ouro)}
+.zap{position:fixed;right:18px;bottom:18px;z-index:30;width:52px;height:52px;border-radius:50%;background:var(--preto);border:1px solid var(--ouro);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);text-decoration:none}
+.zap svg{width:24px;height:24px;color:var(--ouro2)}
+.demo-aviso{background:#2A2620;color:#D7C9AA;text-align:center;font-size:12.5px;padding:7px 12px}
+
+/* ===== versão sóbria ===== */
+:root{--claro:#FAF9F7;--claro2:#F1EEE9;--linha:#E3DFD8;--ouro:#C6A66B;--ouroEsc:#98733A}
+body{background:#fff;color:#1E1E1E}
+.demo-aviso{background:#F1EEE9;color:#6E6A64}
+header{background:#fff;border-bottom:1px solid var(--linha);backdrop-filter:none}
+.marca{color:#141414}.marca b{font:500 18px 'Playfair Display',serif;letter-spacing:.08em}.marca small{color:var(--ouro);letter-spacing:.5em;font-size:9.5px;margin-top:3px}
+nav a{color:#3A3835;font-weight:500}nav a:hover{color:#000}
+nav a.cli{border:1px solid #141414;color:#141414;border-radius:0;padding:8px 16px}
+.burger{border-color:var(--linha);color:#141414;border-radius:0}
+@media (max-width:1140px){nav{background:#fff;border-bottom:1px solid var(--linha)}nav a{border-bottom:1px solid var(--claro2)}}
+.hero{background:var(--claro);color:#141414;padding:88px 0 80px;border-bottom:1px solid var(--linha)}
+.hero h1{color:#141414;font-weight:500}
+.hero p.sub{color:#5E5A54}
+.porta{background:#fff;border:1px solid var(--linha);border-top:2px solid #141414;border-radius:0;padding:30px}
+.porta:hover{transform:none;border-color:var(--linha);border-top-color:var(--ouro);box-shadow:0 12px 30px rgba(0,0,0,.06)}
+.porta h3{color:#141414}.porta p{color:#5E5A54}.porta .quem{color:var(--ouroEsc)}.porta .ir{color:#141414}
+.porta .ic svg{color:#141414;width:26px;height:26px}
+.ferr{gap:0;border:1px solid var(--linha);background:#fff;margin-top:22px}
+.ferr a{border:0;border-right:1px solid var(--linha);border-radius:0;background:transparent;padding:18px 20px}
+.ferr a:last-child{border-right:0}
+.ferr a:hover{background:var(--claro)}
+.ferr b{color:#141414}.ferr span{color:#7A766F}.ferr i{display:none}
+@media (max-width:820px){.ferr a:nth-child(2n){border-right:0}.ferr a:nth-child(-n+2){border-bottom:1px solid var(--linha)}}
+.sec{padding:96px 0}
+.card{border-radius:0;border:1px solid var(--linha);border-top:2px solid #141414;padding:26px}
+.card .num{color:var(--ouro)}
+.resp-tag{border-radius:0;background:transparent;border-left:2px solid var(--ouro);padding:2px 12px}
+.escuro{background:#141414}
+#empresa .card{border-top-color:var(--ouro)!important}
+.check{border-radius:0;background:#1C1C1C;border:1px solid #2C2C2C}
+.sn button{border-radius:0}.sn button.on{background:#fff;border-color:#fff;color:#141414}
+.abas{gap:0;border-bottom:1px solid var(--linha)}
+.abas button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;padding:12px 18px;margin-bottom:-1px}
+.abas button.on{background:transparent;color:#141414;border-bottom-color:#141414}
+.escuro .abas{border-bottom-color:#2F2F2F}
+.escuro .abas button{background:transparent;border:0;border-bottom:2px solid transparent;color:#9A958C}
+.escuro .abas button.on{background:transparent;color:#fff;border-bottom-color:var(--ouro)}
+.form{border-radius:0}
+input,select{border-radius:0;background:#fff}
+.btn{border-radius:0;background:#141414;color:#fff;letter-spacing:.04em}
+.btn.ouro{background:var(--ouro);color:#fff}
+.btn.linha{background:transparent;border:1px solid #141414;color:#141414!important}
+.resultado{background:#fff;color:#1E1E1E;border:1px solid var(--linha);border-top:2px solid var(--ouro);border-radius:0}
+.resultado h3{color:#141414}
+.resultado p[style]{color:#5E5A54!important}
+.resultado td{border-bottom:1px solid var(--claro2)}
+.resultado tr.tot td{color:#141414;border-top:1px solid #141414}
+.resultado .nota,.resultado .vazio{color:#7A766F}
+.regra{border-radius:0;border:1px solid var(--linha)}
+.regra b{color:#141414}.regra small{color:#7A766F}
+.regra.ok{background:#F3F7F4;border-color:#BFD3C5}.regra.ok .st{color:#3E6B4B}
+.regra .st.no{color:#8A6A2E}
+.cmp div{border-radius:0;border:1px solid var(--linha)}.cmp b{color:#141414}.cmp span{color:#7A766F}
+.fale{border-top:1px solid var(--claro2);color:#5E5A54}.fale a{color:#141414}
+#chkRes a{color:#fff!important}
+.tela{border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.st-pill{border-radius:2px}
+.tela .rod span{border-radius:0}
+.foto{border-radius:0;background:var(--claro2);color:#141414}
+.canal i{border-radius:0}
+.zap{border-radius:0;background:#141414;border-color:#141414}
+
+/* ===== briefing: preto + dourado fosco, acabamento sóbrio ===== */
+:root{--ouro:#C6A66B;--ouroEsc:#98733A;--pr:#111111;--pr2:#1A1A1A;--lnE:#2B2925}
+.demo-aviso{background:#0B0B0B;color:#8E887D;border-bottom:1px solid var(--lnE)}
+header{background:var(--pr);border-bottom:1px solid var(--lnE)}
+.marca{color:var(--ouro)}.marca b{color:#EDE6DA}.marca small{color:var(--ouro)}
+nav a{color:#BDB6AA}nav a:hover{color:#fff}
+nav a.cli{border-color:var(--ouro);color:var(--ouro)}nav a.cli:hover{background:var(--ouro);color:#111}
+.burger{border-color:var(--lnE);color:#EDE6DA}
+@media (max-width:1140px){nav{background:var(--pr);border-bottom:1px solid var(--lnE)}nav a{border-bottom:1px solid #1F1E1B}}
+.hero{background:var(--pr);color:#EDE6DA;border-bottom:0;position:relative;padding:96px 0 88px}
+.hero:before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(198,166,107,.5),transparent)}
+.hero h1{color:#F4EFE7;letter-spacing:-.005em}
+.hero h1 em{font-style:italic;color:var(--ouro)}
+.hero p.sub{color:#A39C90}
+.hero .eyebrow{display:flex;align-items:center;gap:14px}
+.hero .eyebrow:before{content:'';width:36px;height:1px;background:var(--ouro)}
+.porta{background:transparent;border:1px solid var(--lnE);border-top:1px solid var(--ouro)}
+.porta:hover{background:#161616;border-color:#3A362F;border-top-color:var(--ouro);box-shadow:none}
+.porta h3{color:#F4EFE7}.porta p{color:#A39C90}.porta .quem{color:var(--ouro)}.porta .ir{color:#EDE6DA}
+.porta .ic svg{color:var(--ouro)}
+.ferr{background:transparent;border-color:var(--lnE)}
+.ferr a{border-right-color:var(--lnE)}.ferr a:hover{background:#161616}
+@media (max-width:820px){.ferr a:nth-child(-n+2){border-bottom-color:var(--lnE)}}
+.ferr b{color:#EDE6DA}.ferr span{color:#8E887D}
+.escuro{background:var(--pr)}
+.card{border-top:1px solid var(--ouro)}
+#voce .card{border-top-color:var(--ouro)}
+.sub-tit h3{font-weight:500}
+.resultado{border-top:1px solid var(--ouro)}
+.btn{background:var(--pr);color:#EDE6DA}.btn:hover{background:#000}
+.btn.ouro{background:var(--ouro);color:#111}
+.zap{background:var(--pr);border-color:var(--ouro)}
+footer{background:#0B0B0B;border-top:1px solid var(--lnE)}
+footer .marca b{color:#EDE6DA}
+.foto{background:var(--pr);color:var(--ouro)}
+
+/* ===== dourado como no briefing ===== */
+.marca b,footer .marca b{color:var(--ouro)}
+.marca small{color:#9C9488}
+.sub-tit h3{color:var(--ouroEsc)}
+.escuro .sub-tit h3{color:var(--ouro)}
+.adv h3{color:var(--ouroEsc)}
+.resp-tag b{color:var(--ouroEsc)!important}
+.escuro .resp-tag b{color:var(--ouro)!important}
+.porta h3{color:var(--ouro)}
+.passos b{color:var(--ouroEsc)}
+.card h3{color:#141414}
+#empresa .card h3{color:var(--ouro)!important}
+.check h3{color:var(--ouro)}
+.resultado h3{color:var(--ouroEsc)}
+.tela h3{color:var(--ouroEsc)}
+
+/* uma cor por texto */
+.resp-tag,.resp-tag b{color:var(--ouroEsc)!important}
+.escuro .resp-tag,.escuro .resp-tag b{color:var(--ouro)!important}
+.resp-tag b{font-weight:600}
+
+/* ===== janelas ===== */
+.mod{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px}
+.mod[hidden]{display:none}
+.mod-bg{position:absolute;inset:0;background:rgba(10,10,10,.62)}
+.mod-cx{position:relative;background:#fff;color:#1E1E1E;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;border-top:2px solid var(--ouro);padding:30px 28px 26px}
+.mod-x{position:absolute;right:12px;top:8px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#6E6A64;padding:6px}
+.mod-cx h3{font:500 26px 'Playfair Display',serif;color:var(--ouroEsc);margin:0 0 4px}
+.mod-cx .mut{color:#6E6A64;font-size:14px;margin:0 0 18px}
+.mod-cx .grupo{margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--linha);background:#fff;padding:9px 13px;font-size:13.5px;cursor:pointer;min-height:40px}
+.chips button.on{background:#141414;border-color:#141414;color:#fff}
+.chips button:disabled{color:#BDB8B0;text-decoration:line-through;cursor:not-allowed}
+.chips small{display:block;font-size:11px;color:inherit;opacity:.75}
+.mod-cx .linha2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.mod-cx .linha2{grid-template-columns:1fr}.mod-cx{padding:26px 18px 20px}}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#5E5A54;margin:6px 0 16px}
+.aceite input{width:18px;height:18px;margin-top:2px;flex:none}
+.erro{color:#A2452F;font-size:13px;min-height:18px;margin-bottom:8px}
+.resumo{background:var(--claro);border-left:2px solid var(--ouro);padding:14px 16px;font-size:14.5px;margin:14px 0}
+.resumo div{padding:3px 0}.resumo b{display:inline-block;min-width:92px;color:#6E6A64;font-weight:500}
+.bolha{background:#F3F0EA;padding:14px 16px;font-size:14.5px;white-space:pre-wrap;margin:12px 0}
+.demo-nota{font-size:12px;color:#8A857C;border-top:1px solid var(--claro2);padding-top:12px;margin-top:16px}
+.exemplos{display:grid;gap:8px;margin-top:8px}
+.exemplos button{text-align:left;border:1px solid var(--linha);background:#fff;padding:12px 14px;cursor:pointer;font-size:14px}
+.exemplos button:hover{border-color:var(--ouro)}
+.exemplos small{display:block;color:#7A766F;font-size:12.5px}
+textarea{width:100%;border:1px solid var(--linha);padding:11px 12px;font:inherit;min-height:96px;border-radius:0}
+
+/* ===== referência visual do briefing (página 5) ===== */
+h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resultado h3,.tela h3,.check h3,.porta h3{font-family:Montserrat,'Helvetica Neue',Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.01em}
+.marca b{font-weight:700!important;font-size:20px;letter-spacing:.01em;color:var(--ouro)!important}
+.marca small{color:var(--ouro);letter-spacing:.42em}
+.hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.15;color:#F1EBE0;max-width:none}
+.hero{padding:64px 0 72px!important}
+.hero .eyebrow:before{display:none}
+.hero .eyebrow{color:var(--ouro);letter-spacing:.08em;font-weight:500}
+.hsim{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.hc{display:block;text-decoration:none;border:1px solid #7A6642;border-radius:10px;padding:24px 22px;transition:border-color .2s,background .2s}
+.hc:hover{border-color:var(--ouro);background:#171717}
+.hc i{display:block;font-style:normal;color:var(--ouro);font-size:26px;line-height:1;margin-bottom:16px;font-weight:300}
+.hc b{display:block;color:#F1EBE0;font-size:19px;font-weight:600;margin-bottom:6px}
+.hc span{display:block;color:#B3AC9F;font-size:14.5px;margin-bottom:16px}
+.hc em{font-style:normal;color:var(--ouro);font-size:15px}
+.hcli{display:block;text-decoration:none;background:#24211C;border-radius:10px;padding:22px 24px;margin-top:14px}
+.hcli:hover{background:#2B2721}
+.hcli b{display:block;color:#F1EBE0;font-size:19px;font-weight:600}
+.hcli span{color:#B3AC9F;font-size:14.5px}
+.hlinks{display:flex;flex-wrap:wrap;gap:10px 44px;margin-top:28px}
+.hlinks a{color:var(--ouro);text-decoration:none;font-size:15px}
+.hlinks a:hover{text-decoration:underline}
+.hlinks small{color:#8E887D;font-size:12.5px;margin-left:4px}
+@media (max-width:640px){.hsim{grid-template-columns:1fr}.hlinks{flex-direction:column;gap:12px}}
+
+.zap{border-radius:50%!important;width:50px;height:50px;background:#111!important;border:1px solid var(--ouro)!important}
+.zap svg{width:24px;height:24px;color:var(--ouro)}
+.zap:hover{background:var(--ouro)!important}.zap:hover svg{color:#111}
+
+/* ===== assistente virtual ===== */
+.botao-bot{position:fixed;right:18px;bottom:78px;z-index:30;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 13px;border-radius:999px;background:#111;border:1px solid var(--ouro);color:#EDE6DA;font:500 13.5px Montserrat,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.botao-bot svg{width:20px;height:20px;color:var(--ouro)}
+.botao-bot:hover{background:#1C1C1C}
+@media (max-width:520px){.botao-bot span{display:none}.botao-bot{padding:0;width:50px;height:50px;justify-content:center;right:18px}}
+.bot{position:fixed;right:18px;bottom:18px;z-index:90;width:min(380px,calc(100vw - 24px));height:min(600px,calc(100vh - 36px));background:#fff;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:2px solid var(--ouro);border-radius:10px;overflow:hidden}
+.bot[hidden]{display:none}
+@media (max-width:520px){.bot{right:12px;left:12px;width:auto;bottom:12px;height:calc(100vh - 24px)}}
+.bot-top{display:flex;justify-content:space-between;align-items:center;background:#111;color:#EDE6DA;padding:14px 16px}
+.bot-top b{display:block;font-weight:600;font-size:15px}.bot-top small{color:var(--ouro);font-size:12px}
+.bot-top button{background:none;border:0;color:#BDB6AA;font-size:26px;cursor:pointer;padding:4px 8px}
+.bot-msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:#FAF9F7}
+.bm{max-width:86%;padding:10px 13px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;border-radius:12px}
+.bm.b{background:#fff;border:1px solid var(--linha);align-self:flex-start;border-top-left-radius:3px}
+.bm.u{background:#111;color:#F1EBE0;align-self:flex-end;border-top-right-radius:3px}
+.bm.res{background:#fff;border:1px solid var(--linha);border-left:2px solid var(--ouro);white-space:normal}
+.bm.res div{padding:2px 0}.bm.res b{color:#6E6A64;font-weight:500}
+.bm.aviso{background:transparent;border:0;color:#8A857C;font-size:12px;align-self:center;text-align:center;max-width:100%}
+.bot-op{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--linha);background:#fff}
+.bot-op:empty{display:none}
+.bot-op button,.bot-op a{border:1px solid var(--ouro);background:#fff;color:#111;border-radius:999px;padding:8px 13px;font:500 13.5px Montserrat,sans-serif;cursor:pointer;text-decoration:none;min-height:38px}
+.bot-op button:hover,.bot-op a:hover{background:#111;color:#fff;border-color:#111}
+.bot-op .pri{background:#111;color:#fff;border-color:#111}
+.bot-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--linha);background:#fff}
+.bot-in[hidden]{display:none}
+.bot-in input{flex:1;border-radius:999px;padding:10px 14px}
+.bot-in button{border:0;background:#111;color:#fff;border-radius:999px;padding:0 16px;font:500 13.5px Montserrat,sans-serif;cursor:pointer}
+.digita{display:inline-flex;gap:4px}.digita i{width:6px;height:6px;border-radius:50%;background:#B9B3A8;animation:dg 1s infinite}.digita i:nth-child(2){animation-delay:.15s}.digita i:nth-child(3){animation-delay:.3s}
+@keyframes dg{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.digita i{animation:none}}
+
+/* dourado exato do briefing: #C6A66B (fundo escuro, igual ao nome no desenho) e #98733A (títulos em fundo claro, igual ao PDF) */
+
+.marca b,.marca small,footer .marca b{color:#C6A66B!important}
+.hc{border-color:#C6A66B}
+.hlinks small{color:#A39C90}
+
+.faq{max-width:820px;border-top:1px solid var(--linha)}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:600;font-size:16px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';position:absolute;right:6px;top:14px;font-size:22px;font-weight:300;color:var(--ouroEsc)}
+.faq details[open] summary:after{content:'–'}
+.faq details p{margin:0 0 18px;color:var(--mut);max-width:700px}
+nav a{white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div class="c top">
+  <a class="marca" href="#inicio"><b>MARTINS &amp; MARTINS</b><small>ADVOCACIA</small></a>
+  <nav id="menu">
+    <a href="#voce">Trabalhadores</a>
+    <a href="#empresa">Empresas</a>
+    <a href="#simuladores">Simuladores</a>
+    <a href="#advogadas">Advogadas</a>
+    <a href="#escritorio">Escritório</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#contato">Contato</a>
+    <a href="#portal" class="cli" data-acao="login">Área do cliente</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+</div></header>
+
+<!-- HERO -->
+<section class="hero" id="inicio"><div class="c">
+  <div class="eyebrow">Direito Trabalhista e Previdenciário</div>
+  <h1>Conhecimento jurídico.<br>Tecnologia. Atendimento humanizado.</h1>
+  <p class="sub">Informação, orientação e acompanhamento jurídico em cada etapa.</p>
+  <div class="hsim">
+    <a class="hc" href="#simuladores" data-sim="apos"><i>+</i><b>Simulador previdenciário</b><span>Conheça os requisitos de aposentadoria.</span><em>Acessar ferramenta ›</em></a>
+    <a class="hc" href="#simuladores" data-sim="resc"><i>+</i><b>Simulador de rescisão</b><span>Simule suas verbas rescisórias.</span><em>Acessar ferramenta ›</em></a>
+  </div>
+  <a class="hcli" href="#portal" data-acao="login"><b>Área do cliente</b><span>Em breve: acompanhe o seu processo pelo site.</span></a>
+  <div class="hlinks">
+    <a href="#voce">Trabalhadores e aposentados ›</a>
+    <a href="#empresa">Empresas ›</a>
+    <a href="#contato" data-acao="agendar">Agendar atendimento</a>
+    <a href="#" data-acao="bot">Atendimento virtual</a>
+  </div>
+</div></section>
+
+<!-- PARA VOCÊ -->
+<section class="sec" id="voce"><div class="c">
+  <div class="eyebrow">Trabalhadores e aposentados</div>
+  <h2>Seus direitos, com clareza e acompanhamento</h2>
+  <div class="resp-tag">Responsável: <b>Dra. Stella</b></div>
+  <p class="lead">Organizamos o atendimento a partir da sua necessidade, com linguagem simples e análise individualizada.</p>
+
+  <div class="sub-tit"><h3>Previdenciário</h3><span></span></div>
+  <div class="grid4">
+    <div class="card"><div class="num">01</div><h3>Aposentadorias</h3><p>Requisitos, regras de transição e planejamento.</p><ul><li>Programada; por idade urbana e rural</li><li>Por tempo de contribuição (direito adquirido e transições)</li><li>Especial e da pessoa com deficiência</li><li>Do professor e híbrida</li><li>Por incapacidade permanente (antiga aposentadoria por invalidez)</li></ul></div>
+    <div class="card"><div class="num">02</div><h3>Benefícios</h3><p>Incapacidade, maternidade, pensão e assistência social.</p><ul><li>Benefício por incapacidade temporária (antigo auxílio-doença)</li><li>Auxílio-acidente e auxílio-reclusão</li><li>Salário-maternidade e salário-família</li><li>Pensão por morte</li><li>BPC/LOAS (assistencial) para idosos e pessoas com deficiência</li></ul></div>
+    <div class="card"><div class="num">03</div><h3>Planejamento e revisão</h3><p>CNIS, contribuições, cálculos e revisão de benefícios.</p><ul><li>Planejamento de aposentadoria</li><li>Análise e regularização do CNIS</li><li>Contribuições em atraso; atividade especial e rural</li><li>Certidão de Tempo de Contribuição (CTC)</li><li>Contribuições de autônomos, MEIs e empresários</li></ul></div>
+    <div class="card"><div class="num">04</div><h3>Atuação administrativa e judicial</h3><p>Pedidos, recursos, perícias e acompanhamento.</p><ul><li>Requerimentos e cumprimento de exigências</li><li>Recursos e análise de indeferimentos</li><li>Restabelecimento de benefícios</li><li>Processos judiciais, perícias e implantação</li></ul></div>
+  </div>
+
+  <div class="sub-tit"><h3>Trabalhista: direitos do trabalhador</h3><span></span></div>
+  <div class="grid4">
+    <div class="card"><div class="num">01</div><h3>Direitos do trabalhador</h3><p>Análise de contratos, pagamentos e direitos do emprego.</p><ul><li>Verbas rescisórias, FGTS e multa</li><li>Vínculo, horas extras e banco de horas</li><li>Adicional noturno, insalubridade e periculosidade</li><li>Desvio de função e equiparação salarial</li><li>Estabilidades, rescisão indireta e reversão de justa causa</li><li>Assédio moral e sexual; acidentes e doenças ocupacionais</li></ul></div>
+    <div class="card"><div class="num">02</div><h3>Cálculos e auditoria</h3><p>Conferência de documentos e apuração de diferenças.</p><ul><li>Auditoria de holerites</li><li>Conferência de TRCT e extratos do FGTS</li><li>Cálculos para acordos e liquidação de sentenças</li><li>Conferência e impugnação de cálculos judiciais</li></ul></div>
+    <div class="card"><div class="num">03</div><h3>Negociação extrajudicial</h3><p>Busca de solução consensual com o empregador, mediante autorização do cliente.</p><ul><li>Demonstrativos de valores</li><li>Notificações extrajudiciais</li><li>Formalização de acordos e homologação judicial, quando cabível</li></ul></div>
+    <div class="card"><div class="num">04</div><h3>Contencioso trabalhista</h3><p>Representação e acompanhamento perante a Justiça do Trabalho.</p></div>
+  </div>
+
+  <p class="lead" style="margin:28px 0 0">Nossa atuação contempla a análise técnica e jurídica de direitos trabalhistas e previdenciários, com atendimento individualizado. Na esfera trabalhista, realizamos conferência de pagamentos, elaboração de cálculos e assessoria na resolução extrajudicial de conflitos, quando juridicamente viável. Quando a solução consensual não se mostrar adequada, avaliamos as medidas judiciais cabíveis.</p>
+  <div class="sub-tit"><h3>Análise de direitos e resolução extrajudicial trabalhista</h3><span></span></div>
+  <p class="lead" style="margin-bottom:22px">A análise técnica dos documentos permite identificar eventuais divergências nos pagamentos e avaliar a possibilidade de solução consensual, sem necessidade imediata de ajuizamento de ação.</p>
+  <div class="passos">
+    <div><small>01</small><b>Análise documental</b><span>Conferência de documentos e informações.</span></div>
+    <div><small>02</small><b>Apuração de valores</b><span>Cálculos técnicos individualizados.</span></div>
+    <div><small>03</small><b>Negociação extrajudicial</b><span>Busca de solução consensual.</span></div>
+    <div><small>—</small><b>Canais de atendimento</b><span><a href="#" data-acao="zap" style="color:inherit">Contato institucional discreto.</a></span></div>
+  </div>
+</div></section>
+
+<!-- PARA EMPRESA -->
+<section class="sec escuro" id="empresa"><div class="c">
+  <div class="eyebrow">Empresas</div>
+  <h2 style="color:#F3EEE6">Prevenção trabalhista e segurança para quem emprega</h2>
+  <div class="resp-tag" style="background:#24221F;color:#A9A296">Responsável: <b style="color:#EEE8DE">Dra. Patrícia</b></div>
+  <p class="lead">Orientação jurídica no dia a dia da empresa, para decidir com segurança e reduzir riscos antes que virem processos.</p>
+  <div class="grid4">
+    <div class="card" style="background:transparent;border-color:#2F2F2F"><div class="num">01</div><h3 style="color:#F3EEE6">Consultoria preventiva</h3><p style="color:#A9A296">Contratos, jornada, banco de horas, home office e políticas internas.</p></div>
+    <div class="card" style="background:transparent;border-color:#2F2F2F"><div class="num">02</div><h3 style="color:#F3EEE6">Gestão de funcionários</h3><p style="color:#A9A296">Advertência e suspensão do jeito certo, documentação e desligamentos, inclusive por justa causa.</p></div>
+    <div class="card" style="background:transparent;border-color:#2F2F2F"><div class="num">03</div><h3 style="color:#F3EEE6">Auditoria e cálculos</h3><p style="color:#A9A296">Conferência de folha, holerites, horas extras e FGTS para corrigir antes de virar risco.</p></div>
+    <div class="card" style="background:transparent;border-color:#2F2F2F"><div class="num">04</div><h3 style="color:#F3EEE6">Defesa e acordos</h3><p style="color:#A9A296">Defesa em processos trabalhistas, audiências e negociação de acordos.</p></div>
+  </div>
+
+  <div class="check">
+    <h3>Sua empresa está protegida?</h3>
+    <p>Responda em 1 minuto e veja os pontos de atenção.</p>
+    <div id="perguntas"></div>
+    <div id="chkRes"></div>
+  </div>
+</div></section>
+
+<!-- SIMULADORES -->
+<section class="sec" id="simuladores"><div class="c">
+  <div class="eyebrow">Ferramentas</div>
+  <h2>Simuladores</h2>
+  <p class="lead">Estimativas informativas, com as hipóteses usadas em cada cálculo. Não substituem a análise profissional do seu caso.</p>
+  <div class="abas" id="abasSim">
+    <button class="on" data-s="apos">Aposentadoria</button>
+    <button data-s="resc">Rescisão (trabalhador)</button>
+    <button data-s="custo">Custo de desligamento (empresa)</button>
+  </div>
+
+  <!-- aposentadoria -->
+  <div class="sim" id="s-apos">
+    <div class="form">
+      <div class="campos">
+        <div><label for="aSexo">Sexo</label><select id="aSexo"><option value="f">Feminino</option><option value="m">Masculino</option></select></div>
+        <div><label for="aIdade">Idade (anos)</label><input id="aIdade" type="number" min="16" max="100" value="60"></div>
+        <div><label for="aContrib">Tempo de contribuição (anos)</label><input id="aContrib" type="number" min="0" max="60" step="0.5" value="30"></div>
+        <div><label for="aInicio">Início das contribuições</label><select id="aInicio"><option value="antes">Antes de 13/11/2019</option><option value="depois">A partir de 13/11/2019</option></select></div>
+        <div class="full"><label for="aCat">Categoria</label><select id="aCat"><option value="urb">Trabalhador urbano (empregado, autônomo, MEI)</option><option value="rur">Trabalhador rural</option><option value="prof">Professor(a) da educação básica</option></select><div class="dica">Atividade especial e pessoa com deficiência têm regras próprias, analisadas no atendimento.</div></div>
+      </div>
+      <div style="margin-top:18px"><button class="btn" id="btnApos">Simular</button></div>
+    </div>
+    <div class="resultado" id="rApos"><h3>Estimativa de requisitos</h3><p class="vazio">Preencha os dados e toque em <b>Simular</b> para ver as regras aplicáveis e o que ainda falta.</p></div>
+  </div>
+
+  <!-- rescisão -->
+  <div class="sim" id="s-resc" hidden>
+    <div class="form">
+      <div class="campos">
+        <div class="full"><label for="rSal">Salário (R$)</label><input id="rSal" inputmode="decimal" value="3.000,00"></div>
+        <div><label for="rAdm">Admissão</label><input id="rAdm" type="date" value="2022-03-01"></div>
+        <div><label for="rDes">Desligamento</label><input id="rDes" type="date" value="2026-12-10"></div>
+        <div class="full"><label for="rMot">Motivo</label><select id="rMot"><option value="sjc">Dispensa sem justa causa</option><option value="ped">Pedido de demissão</option><option value="acd">Acordo entre as partes</option><option value="jc">Dispensa por justa causa</option></select></div>
+        <div><label for="rAv">Aviso-prévio</label><select id="rAv"><option value="ind">Indenizado</option><option value="trab">Trabalhado</option></select></div>
+        <div><label for="rFer">Férias vencidas</label><select id="rFer"><option value="0">Não tenho</option><option value="1">1 período</option></select></div>
+        <div class="full"><label for="rFgts">Saldo do FGTS (opcional)</label><input id="rFgts" inputmode="decimal" placeholder="Se não souber, estimamos"></div>
+      </div>
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="btnResc">Simular</button><button class="btn linha" type="button" id="btnTrct" style="color:var(--tx)">Enviar TRCT pelo WhatsApp</button></div>
+    </div>
+    <div class="resultado" id="rResc"><h3>Estimativa de verbas</h3><p class="vazio">Saldo de salário, férias, 13º, aviso-prévio e FGTS, conforme os dados informados.</p></div>
+  </div>
+
+  <!-- custo empresa -->
+  <div class="sim" id="s-custo" hidden>
+    <div class="form">
+      <div class="campos">
+        <div class="full"><label for="eSal">Salário do funcionário (R$)</label><input id="eSal" inputmode="decimal" value="3.000,00"></div>
+        <div><label for="eAdm">Admissão</label><input id="eAdm" type="date" value="2021-06-01"></div>
+        <div><label for="eDes">Data prevista do desligamento</label><input id="eDes" type="date" value="2026-12-31"></div>
+        <div class="full"><label for="eFer">Férias vencidas</label><select id="eFer"><option value="0">Não há</option><option value="1">1 período</option></select></div>
+      </div>
+      <div style="margin-top:18px"><button class="btn" id="btnCusto">Comparar cenários</button></div>
+    </div>
+    <div class="resultado" id="rCusto"><h3>Quanto custa cada tipo de desligamento</h3><p class="vazio">Compare o custo estimado para a empresa em cada cenário, antes de decidir.</p></div>
+  </div>
+</div></section>
+
+<section style="padding:0 0 84px"><div class="c">
+  <div class="sub-tit" style="margin-top:0"><h3>Outras ferramentas</h3><span></span></div>
+  <div class="grid4">
+    <div class="card"><div class="num">EM BREVE</div><h3>Calculadora de horas extras</h3><p>Estimativa de horas e adicionais.</p></div>
+    <div class="card"><div class="num">EM BREVE</div><h3>Calculadora de FGTS</h3><p>Estimativa de depósitos e multa.</p></div>
+    <div class="card"><div class="num">EM BREVE</div><h3>Simulador de BPC/LOAS</h3><p>Informações sobre requisitos assistenciais.</p></div>
+    <div class="card"><div class="num">EM BREVE</div><h3>Salário-maternidade</h3><p>Consulta informativa dos requisitos.</p></div>
+  </div>
+</div></section>
+
+<!-- JORNADA -->
+<section class="sec"><div class="c">
+  <div class="eyebrow">Como funciona</div>
+  <h2>Da primeira visita ao acompanhamento</h2>
+  <div class="passos" style="margin-top:26px">
+    <div><small>01 · ANTES DO ATENDIMENTO</small><b>Informação</b><span>Simuladores e informações jurídicas. Consulta inicial aos requisitos e estimativas.</span></div>
+    <div><small>02 · DURANTE O ATENDIMENTO</small><b>Triagem e análise</b><span>Triagem automatizada pelo assistente virtual. Coleta de documentos e análise profissional.</span></div>
+    <div><small>03 · APÓS A CONTRATAÇÃO</small><b>Acompanhamento</b><span>Acompanhamento do processo, com retorno do escritório pelo WhatsApp.</span></div>
+  </div>
+  <p class="lead" style="margin:26px 0 0;font-size:14px">O assistente virtual organiza as informações; a advogada realiza a análise jurídica.</p>
+</div></section>
+
+<!-- ADVOGADAS -->
+<section class="sec" id="advogadas" style="background:var(--branco)"><div class="c">
+  <div class="eyebrow">Advogadas</div>
+  <h2>Duas especialidades, um mesmo cuidado</h2>
+  <p class="lead">Cada advogada conduz uma frente do escritório, com atendimento próximo e individualizado.</p>
+  <div class="grid2">
+    <div class="card adv"><div class="foto">P</div><div><h3>Dra. Patrícia</h3><div class="area">Trabalhista empresarial</div><p>Consultoria preventiva, gestão de funcionários, auditoria e defesa de empresas na Justiça do Trabalho.</p><div class="oab">OAB/SP nº — a informar · formação e especializações a informar</div></div></div>
+    <div class="card adv"><div class="foto">S</div><div><h3>Dra. Stella</h3><div class="area">Trabalhador e previdenciário</div><p>Direitos do trabalhador, cálculos, negociação extrajudicial, aposentadorias e benefícios do INSS.</p><div class="oab">OAB/SP nº — a informar · formação e especializações a informar</div></div></div>
+  </div>
+</div></section>
+
+<!-- ESCRITÓRIO -->
+<section class="sec" id="escritorio"><div class="c">
+  <div class="eyebrow">Escritório</div>
+  <h2>Sede própria, atendimento presencial e on-line</h2>
+  <p class="lead">Ambiente reservado para atendimento e reuniões. Endereço, horários e fotos da recepção e das salas serão incluídos.</p>
+  <div class="grid3">
+    <div class="card" style="min-height:150px;display:grid;place-items:center;color:var(--mut);background:var(--claro2)">Foto da recepção</div>
+    <div class="card" style="min-height:150px;display:grid;place-items:center;color:var(--mut);background:var(--claro2)">Sala de atendimento</div>
+    <div class="card" style="min-height:150px;display:grid;place-items:center;color:var(--mut);background:var(--claro2)">Sala de reuniões</div>
+  </div>
+</div></section>
+
+<!-- DÚVIDAS -->
+<section class="sec" id="duvidas" style="background:var(--branco)"><div class="c">
+  <div class="eyebrow">Dúvidas frequentes</div>
+  <h2>Perguntas comuns</h2>
+  <div class="faq"><details><summary>Preciso pagar para usar os simuladores?</summary><p>Não. Os simuladores são gratuitos e informativos. Eles mostram uma estimativa com base nos dados informados e não substituem a análise do seu caso.</p></details><details><summary>Os simuladores garantem que eu tenho direito?</summary><p>Não. O resultado é uma estimativa. O direito depende da análise dos documentos, como o CNIS, holerites e TRCT, feita pela advogada.</p></details><details><summary>Quais documentos devo separar para a aposentadoria?</summary><p>Documento com foto, CPF, comprovante de endereço, carteiras de trabalho e o extrato do CNIS, que você baixa no Meu INSS. A advogada orienta o que mais for necessário.</p></details><details><summary>Quais documentos devo separar para uma rescisão?</summary><p>Contrato ou carteira de trabalho, holerites, TRCT (termo de rescisão) e extrato do FGTS. Se não tiver algum, a advogada orienta como conseguir.</p></details><details><summary>O atendimento pode ser on-line?</summary><p>Sim. O atendimento pode ser presencial ou por vídeo. Você escolhe no agendamento.</p></details><details><summary>Vocês pedem a minha senha do Meu INSS?</summary><p>Não. O escritório nunca pede a sua senha do Meu INSS.</p></details><details><summary>Como acompanho o meu processo?</summary><p>Depois da contratação, você recebe acesso à Área do cliente, onde vê a etapa atual, a data e a origem de cada atualização e as próximas providências.</p></details><details><summary>A empresa pode contratar uma consultoria preventiva?</summary><p>Sim. A Dra. Patrícia atende empresas com orientação no dia a dia, revisão de documentos, advertências, desligamentos e auditoria trabalhista.</p></details></div>
+</div></section>
+
+<!-- CONTATO -->
+<section class="sec escuro" id="contato"><div class="c contato">
+  <div>
+    <div class="eyebrow">Contato</div>
+    <h2 style="color:#F3EEE6">Fale com o escritório</h2>
+    <p class="lead">Agende um atendimento presencial ou on-line. Para evitar conflito de interesses, na triagem pedimos o nome da outra parte envolvida.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ouro" href="#contato" data-acao="agendar">Agendar atendimento</a><a class="btn linha" href="#contato" data-acao="zap" style="color:#EDE6DA!important;border-color:#4A463F">Falar pelo WhatsApp</a></div>
+  </div>
+  <div>
+    <a class="canal" href="#contato" data-acao="zap"><i>✆</i><div><b>WhatsApp</b><span>(19) 99246-9619</span></div></a>
+    <a class="canal" href="#contato" data-acao="msg"><i>✉</i><div><b>E-mail</b><span>A informar</span></div></a>
+    <a class="canal" href="#contato" data-acao="end"><i>⌖</i><div><b>Endereço</b><span>A informar</span></div></a>
+    <a class="canal" href="#contato" data-acao="redes"><i>◎</i><div><b>Redes sociais</b><span>Instagram · Facebook · LinkedIn</span></div></a>
+  </div>
+</div></section>
+
+<footer><div class="c">
+  <div class="linha1">
+    <div class="marca" style="color:var(--ouro)"><b>MARTINS &amp; MARTINS</b><small>ADVOCACIA</small></div>
+    <div><a href="#" data-acao="priv" style="color:inherit">Política de privacidade</a> · <a href="#" data-acao="termos" style="color:inherit">Termos de uso</a></div>
+    <a class="dayia" href="https://dayia.com.br" target="_blank" rel="noopener">Desenvolvido por <b style="font-weight:600;color:#EDE6DA">Day</b><em style="font-weight:600">IA</em></a>
+  </div>
+  <p class="etica">As informações deste site têm caráter informativo e não constituem parecer jurídico. Os simuladores apresentam estimativas com base nos dados informados e não garantem direito ou resultado. Conteúdo em conformidade com o Estatuto da Advocacia (Lei 8.906/1994), o Código de Ética e Disciplina da OAB, o Provimento 205/2021 e a LGPD.</p>
+</div></footer>
+
+<div class="mod" id="mod" hidden><div class="mod-bg" data-fecha></div><div class="mod-cx" role="dialog" aria-modal="true"><button class="mod-x" data-fecha aria-label="Fechar">×</button><div id="modC"></div></div></div>
+<button class="botao-bot" id="botAbre" type="button" aria-label="Atendimento virtual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12.5 11h.01M16.5 11h.01"/></svg><span>Atendimento virtual</span></button>
+<div class="bot" id="bot" hidden role="dialog" aria-label="Atendimento virtual">
+  <div class="bot-top"><div><b>Atendimento virtual</b><small>Martins &amp; Martins Advocacia</small></div><button type="button" id="botX" aria-label="Fechar">×</button></div>
+  <div class="bot-msgs" id="botMsgs" aria-live="polite"></div>
+  <div class="bot-op" id="botOp"></div>
+  <form class="bot-in" id="botIn" hidden><input id="botTx" autocomplete="off" placeholder="Digite aqui"><button type="submit">Enviar</button></form>
+</div>
+<a class="zap" href="#contato" data-acao="zap" aria-label="Falar pelo WhatsApp" title="Falar pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg></a>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function num(v){v=String(v||'').trim();if(!v)return 0;v=v.replace(/\s|R\$/g,'');if(v.indexOf(',')>=0)v=v.replace(/\./g,'').replace(',','.');var n=parseFloat(v);return isNaN(n)?0:n}
+function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function anosTxt(x){x=Math.max(0,x);var a=Math.floor(x+1e-9),m=Math.round((x-a)*12);if(m===12){a++;m=0}return (a?a+(a>1?' anos':' ano'):'')+(a&&m?' e ':'')+(m?m+(m>1?' meses':' mês'):'')||'0'}
+// menu
+$('burger').onclick=function(){$('menu').classList.toggle('aberto')};
+document.querySelectorAll('#menu a').forEach(function(a){a.onclick=function(){$('menu').classList.remove('aberto')}});
+
+/* ===== checklist empresa ===== */
+var P=[['Os funcionários têm contrato de trabalho por escrito e atualizado?','Contratos desatualizados geram dúvidas sobre jornada, função e salário.'],
+['O controle de ponto registra a jornada real, inclusive horas extras?','Ponto "britânico" (sempre igual) ou sem registro é uma das maiores fontes de processos.'],
+['Advertências e suspensões são feitas por escrito, com assinatura?','Sem documentação, fica difícil comprovar faltas e aplicar uma justa causa.'],
+['Horas extras e banco de horas seguem acordo válido?','Banco de horas sem acordo pode virar pagamento de horas extras com reflexos.'],
+['O FGTS e os encargos são conferidos todo mês?','Diferenças de FGTS são cobradas com multa e correção.'],
+['A empresa já fez uma auditoria trabalhista nos últimos 12 meses?','Uma auditoria identifica riscos antes que virem passivo.']];
+var R=[];
+$('perguntas').innerHTML=P.map(function(p,i){return '<div class="perg"><span>'+p[0]+'</span><div class="sn"><button data-i="'+i+'" data-v="1">Sim</button><button data-i="'+i+'" data-v="0">Não</button></div></div>'}).join('');
+document.querySelectorAll('#perguntas .sn button').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;R[i]=b.dataset.v==='1';
+  b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+  var resp=R.filter(function(x){return x!==undefined}).length,nao=[];R.forEach(function(v,j){if(v===false)nao.push(P[j][1])});
+  if(resp<P.length){$('chkRes').innerHTML='<span style="color:#958E82">'+resp+' de '+P.length+' respondidas</span>';return}
+  $('chkRes').innerHTML=nao.length?'<b style="color:var(--ouro2)">'+nao.length+' ponto'+(nao.length>1?'s':'')+' de atenção:</b><ul style="margin:8px 0 12px;padding-left:18px">'+nao.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul><a class="btn ouro" href="#contato" data-acao="agendar">Agendar uma conversa</a>':'<b style="color:#9CCBA8">Ótimo sinal!</b> Mesmo assim, uma revisão periódica ajuda a manter a empresa protegida. <a href="#contato" style="color:var(--ouro2)">Fale com o escritório</a>';
+}});
+
+/* ===== abas simuladores ===== */
+function abreSim(s){document.querySelectorAll('#abasSim button').forEach(function(b){b.classList.toggle('on',b.dataset.s===s)});['apos','resc','custo'].forEach(function(k){$('s-'+k).hidden=k!==s})}
+document.querySelectorAll('#abasSim button').forEach(function(b){b.onclick=function(){abreSim(b.dataset.s)}});
+document.querySelectorAll('[data-sim]').forEach(function(a){a.addEventListener('click',function(){abreSim(a.dataset.sim)})});
+var fale='<div class="fale">Quer uma análise do seu caso? <a href="#contato">Contato do escritório →</a></div>';
+
+/* ===== aposentadoria (regras gerais vigentes em 2026) ===== */
+$('btnApos').onclick=function(){
+  var f=$('aSexo').value==='f',id=+$('aIdade').value||0,tc=+$('aContrib').value||0,antes=$('aInicio').value==='antes',cat=$('aCat').value,ano=new Date().getFullYear();
+  var regras=[];
+  function add(nome,reqId,reqTc,extra,obs){var fId=Math.max(0,reqId-id),fTc=Math.max(0,reqTc-tc),fPt=extra?Math.max(0,extra.pts-(id+tc)):0;var ok=!fId&&!fTc&&!fPt;
+    var falta=[];if(fId)falta.push(anosTxt(fId)+' de idade');if(fTc)falta.push(anosTxt(fTc)+' de contribuição');if(fPt)falta.push(fPt.toFixed(1).replace('.0','').replace('.',',')+' pontos');
+    regras.push({nome:nome,ok:ok,req:(reqId?'Idade mínima: '+String(reqId).replace('.5',' anos e 6 meses').replace(/^(\d+)$/,'$1 anos'):'')+(reqTc?(reqId?' · ':'')+'Contribuição: '+reqTc+' anos':'')+(extra?' · Pontos (idade + contribuição): '+extra.pts:''),falta:falta,obs:obs||''})}
+  if(cat==='rur'){add('Aposentadoria por idade rural',f?55:60,15,null,'Exige comprovação de 15 anos de atividade rural.')}
+  else if(cat==='prof'){
+    add('Regra geral do professor',f?57:60,25,null,'25 anos de efetivo exercício no magistério da educação básica.');
+    if(antes){var pp=Math.min(f?92:100,(f?81:91)+(ano-2019));add('Transição por pontos (professor)',0,f?25:30,{pts:pp},'A pontuação exigida aumenta 1 ponto por ano.');
+      var ip=Math.min(f?57:60,(f?51:56)+(ano-2019)*0.5);add('Transição por idade mínima (professor)',ip,f?25:30,null,'A idade mínima aumenta 6 meses por ano.')}
+  }else{
+    if(antes){
+      var pts=Math.min(f?100:105,(f?86:96)+(ano-2019));add('Transição por pontos',0,f?30:35,{pts:pts},'A pontuação exigida aumenta 1 ponto por ano.');
+      var im=Math.min(f?62:65,(f?56:61)+(ano-2019)*0.5);add('Transição por idade mínima progressiva',im,f?30:35,null,'A idade mínima aumenta 6 meses por ano.');
+      add('Aposentadoria por idade (transição)',f?62:65,15,null,'');
+    }else add('Regra geral (aposentadoria programada)',f?62:65,f?15:20,null,'');
+  }
+  var algum=regras.some(function(r){return r.ok});
+  var h='<h3>Estimativa de requisitos</h3><p style="color:#A9A296;font-size:14px;margin:0">'+(algum?'Pelos dados informados, <b style="color:#3E6B4B">há regra com requisitos gerais aparentemente preenchidos</b>. Confira abaixo.':'Pelos dados informados, ainda faltam requisitos. Veja o que falta em cada regra.')+'</p>';
+  h+=regras.map(function(r){return '<div class="regra'+(r.ok?' ok':'')+'"><b>'+r.nome+'</b><div class="st'+(r.ok?'':' no')+'">'+(r.ok?'✓ Requisitos gerais preenchidos':'Falta: '+r.falta.join(', '))+'</div><small>'+r.req+(r.obs?' · '+r.obs:'')+'</small></div>'}).join('');
+  if(antes&&cat==='urb')h+='<div class="regra"><b>Regras de pedágio (50% e 100%)</b><small>Dependem do tempo que você tinha em 13/11/2019. São avaliadas no atendimento.</small></div>';
+  h+='<p class="nota">Hipóteses: regras gerais da Reforma da Previdência (EC 103/2019) para '+ano+'. Não considera atividade especial, pessoa com deficiência, períodos a comprovar nem o valor do benefício. O resultado é informativo e não afirma direito ao benefício: a análise depende do CNIS e dos documentos.</p>'+fale;
+  $('rApos').innerHTML=h;
+};
+
+/* ===== rescisão ===== */
+function d(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function addDias(dt,n){var x=new Date(dt);x.setDate(x.getDate()+n);return x}
+function mesesFrac(ini,fim){ // meses com 15 dias ou mais
+  var m=0,c=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate());
+  while(true){var prox=new Date(c);prox.setMonth(prox.getMonth()+1);if(prox<=addDias(fim,1)){m++;c=prox}else{var dias=Math.round((fim-c)/864e5)+1;if(dias>=15)m++;break}}
+  return Math.min(m,12)}
+function rescisao(sal,adm,des,mot,av,ferV,fgtsInf){
+  var anos=Math.floor((des-adm)/(365.25*864e5));
+  var diasAv=Math.min(90,30+3*anos),L=[],fgtsBase=0;
+  var proj=des,avVal=0;
+  if((mot==='sjc'||mot==='acd')&&av==='ind'){avVal=sal/30*diasAv*(mot==='acd'?0.5:1);proj=addDias(des,diasAv)}
+  var saldo=sal/30*des.getDate();L.push(['Saldo de salário ('+des.getDate()+' dias)',saldo]);fgtsBase+=saldo;
+  if(avVal){L.push(['Aviso-prévio indenizado ('+diasAv+' dias'+(mot==='acd'?', pela metade':'')+')',avVal]);fgtsBase+=avVal}
+  if(mot==='ped'&&av==='ind')L.push(['Desconto do aviso-prévio não cumprido',-sal]);
+  if(mot!=='jc'){
+    for(var y=des.getFullYear();y<=proj.getFullYear();y++){var ini13=new Date(y,0,1);if(adm>ini13)ini13=adm;var fim13=y<proj.getFullYear()?new Date(y,11,31):proj;var m13=mesesFrac(ini13,fim13);if(!m13)continue;var v13=sal/12*m13;L.push(['13º salário '+(m13===12?'integral':'proporcional')+' '+y+' ('+m13+'/12)',v13]);fgtsBase+=v13}
+    var aniv=new Date(proj.getFullYear(),adm.getMonth(),adm.getDate());if(aniv>proj)aniv.setFullYear(aniv.getFullYear()-1);if(aniv<adm)aniv=adm;
+    var mf=mesesFrac(aniv,proj);L.push(['Férias proporcionais + 1/3 ('+mf+'/12)',sal/12*mf*4/3]);
+  }
+  if(ferV)L.push(['Férias vencidas + 1/3',sal*4/3]);
+  var mesesContr=Math.max(1,Math.round((des-adm)/(30.44*864e5)));
+  var fgtsSaldo=fgtsInf>0?fgtsInf:sal*0.08*mesesContr*13.33/12;
+  var multaPct=mot==='sjc'?0.4:(mot==='acd'?0.2:0);
+  return {L:L,diasAv:diasAv,fgtsSaldo:fgtsSaldo,fgtsEst:!(fgtsInf>0),fgtsVerbas:fgtsBase*0.08,multa:(fgtsSaldo+fgtsBase*0.08)*multaPct,multaPct:multaPct,
+          saque:mot==='sjc'?1:(mot==='acd'?0.8:0),anos:anos,mesesContr:mesesContr}}
+var MOT={sjc:'Dispensa sem justa causa',ped:'Pedido de demissão',acd:'Acordo entre as partes',jc:'Dispensa por justa causa'};
+$('btnResc').onclick=function(){
+  var sal=num($('rSal').value),adm=d($('rAdm').value),des=d($('rDes').value),mot=$('rMot').value;
+  if(!sal||!$('rAdm').value||!$('rDes').value||des<=adm){$('rResc').innerHTML='<h3>Estimativa de verbas</h3><p class="vazio">Confira o salário e as datas.</p>';return}
+  var r=rescisao(sal,adm,des,mot,$('rAv').value,$('rFer').value==='1',num($('rFgts').value));
+  var tot=r.L.reduce(function(s,x){return s+x[1]},0);
+  var h='<h3>Estimativa de verbas</h3><p style="color:#A9A296;font-size:14px;margin:0">'+MOT[mot]+' · '+anosTxt((des-adm)/(365.25*864e5))+' de contrato</p><table>'+r.L.map(function(x){return '<tr><td>'+x[0]+'</td><td class="v">'+brl(x[1])+'</td></tr>'}).join('')+'<tr class="tot"><td>Total estimado das verbas</td><td class="v">'+brl(tot)+'</td></tr></table>';
+  h+='<table style="margin-top:14px"><tr><td>Saldo do FGTS'+(r.fgtsEst?' (estimado)':'')+'</td><td class="v">'+brl(r.fgtsSaldo+r.fgtsVerbas)+'</td></tr>'+(r.multaPct?'<tr><td>Multa de '+(r.multaPct*100)+'% do FGTS</td><td class="v">'+brl(r.multa)+'</td></tr>':'')+'<tr><td>Saque do FGTS</td><td class="v">'+(r.saque===1?'Total':(r.saque?'Até 80%':'Não há saque'))+'</td></tr>'+(mot==='sjc'?'<tr><td>Seguro-desemprego</td><td class="v">Pode ter direito</td></tr>':'')+'</table>';
+  h+='<p class="nota">Memória de cálculo: salário ÷ 30 por dia; aviso-prévio de 30 dias + 3 por ano completo (até 90), projetado para 13º e férias quando indenizado; meses com 15 dias ou mais contam como inteiros; FGTS estimado em 8% do salário por mês, com 13º, quando não informado. Não inclui descontos de INSS e IR, horas extras, adicionais nem regras de convenção coletiva. Resultado informativo, sem conclusão jurídica sobre o seu caso.</p>'+fale;
+  $('rResc').innerHTML=h;
+};
+$('btnTrct').onclick=function(){var t='Olá! Fiz a simulação de rescisão no site do escritório Martins & Martins e gostaria de enviar o meu TRCT para conferência.';window.open('https://wa.me/'+ZAP+'?text='+encodeURIComponent(t),'_blank','noopener')};
+function alertaSimples(m){var x=document.createElement('div');x.textContent=m;x.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1B1A18;color:#EDE8E0;border:1px solid #B59A6A;padding:12px 16px;border-radius:14px;font-size:14px;z-index:60;max-width:88vw;text-align:center';document.body.appendChild(x);setTimeout(function(){x.remove()},4200)}
+
+/* ===== custo para a empresa ===== */
+$('btnCusto').onclick=function(){
+  var sal=num($('eSal').value),adm=d($('eAdm').value),des=d($('eDes').value),fv=$('eFer').value==='1';
+  if(!sal||des<=adm){$('rCusto').innerHTML='<h3>Quanto custa cada tipo de desligamento</h3><p class="vazio">Confira o salário e as datas.</p>';return}
+  function custo(mot){var r=rescisao(sal,adm,des,mot,'ind',fv,0);var verbas=r.L.reduce(function(s,x){return s+x[1]},0);return {total:verbas+r.fgtsVerbas+r.multa,verbas:verbas,fgts:r.fgtsVerbas,multa:r.multa,dias:r.diasAv}}
+  var a=custo('sjc'),b=custo('acd'),c=custo('ped');
+  var h='<h3>Quanto custa cada tipo de desligamento</h3><p style="color:#A9A296;font-size:14px;margin:0">Custo estimado para a empresa (verbas + FGTS sobre as verbas + multa rescisória).</p>';
+  h+='<div class="cmp"><div><span>Sem justa causa</span><b>'+brl(a.total)+'</b></div><div><span>Acordo entre as partes</span><b>'+brl(b.total)+'</b></div><div><span>Pedido de demissão</span><b>'+brl(c.total)+'</b></div></div>';
+  h+='<table style="margin-top:14px"><tr><td></td><td class="v" style="color:#958E82;font-size:12px">Sem justa causa</td><td class="v" style="color:#958E82;font-size:12px">Acordo</td></tr>'+
+     '<tr><td>Verbas rescisórias</td><td class="v">'+brl(a.verbas)+'</td><td class="v">'+brl(b.verbas)+'</td></tr>'+
+     '<tr><td>FGTS sobre as verbas</td><td class="v">'+brl(a.fgts)+'</td><td class="v">'+brl(b.fgts)+'</td></tr>'+
+     '<tr><td>Multa do FGTS</td><td class="v">'+brl(a.multa)+'</td><td class="v">'+brl(b.multa)+'</td></tr>'+
+     '<tr><td>Aviso-prévio</td><td class="v">'+a.dias+' dias</td><td class="v">'+Math.round(b.dias/2)+' dias</td></tr></table>';
+  h+='<p class="nota">Considera aviso-prévio indenizado e FGTS estimado pelos meses de contrato. A dispensa por justa causa exige falta grave comprovada e documentação; antes de decidir, consulte o escritório. Não inclui encargos de INSS patronal, horas extras ou regras de convenção coletiva.</p>'+fale;
+  $('rCusto').innerHTML=h;
+};
+
+/* ===== portal ===== */
+var PORTAL={
+ apos:{tipo:'Meu requerimento',tit:'Aposentadoria',atual:'Aguardando análise do INSS',desc:'Seu requerimento foi protocolado e aguarda análise.',passos:[['Documentação recebida','Concluído',1,'18/11/2026 · Escritório'],['Análise previdenciária','Concluído',1,'25/11/2026 · Dra. Stella'],['Requerimento protocolado','Concluído',1,'28/11/2026 · Meu INSS, protocolo nº 000000000'],['Aguardando análise do INSS','Etapa atual',2,'10/12/2026 · Consulta ao Meu INSS pelo escritório'],['Decisão administrativa','Pendente; exigências podem ocorrer',0],['Próximas providências','Implantação, recurso ou ação, conforme o caso',0]],pend:['Nenhum documento pendente'],links:['Meus documentos','Histórico de movimentações','Contato com o escritório']},
+ trab:{tipo:'Meu caso',tit:'Análise trabalhista',atual:'Negociação com a empresa',desc:'Aguardando manifestação do empregador.',passos:[['Documentação recebida','Holerites, contrato e TRCT',1,'03/11/2026 · Cliente, pelo portal'],['Análise jurídica e documental','Concluído',1,'12/11/2026 · Dra. Stella'],['Elaboração dos cálculos','Demonstrativo concluído',1,'20/11/2026 · Escritório'],['Negociação com a empresa','Aguardando manifestação do empregador',2,'01/12/2026 · Notificação enviada pelo escritório'],['Avaliação da proposta','Pendente',0],['Formalização ou avaliação de medidas judiciais','Dependente da negociação',0]],pend:['Extrato do FGTS atualizado'],links:['Demonstrativo de cálculos','Histórico de movimentações','Contato com o escritório']},
+ emp:{tipo:'Painel da empresa',tit:'Empresa ABC Ltda.',lista:[['Reclamação trabalhista · Proc. 0000123-45.2026','Audiência de conciliação em 15/01/2027 · atualizado em 09/12/2026 pelo escritório','Próximo passo'],['Consultoria · Banco de horas','Minuta do acordo em revisão · atualizado em 05/12/2026 pela Dra. Patrícia','Em andamento'],['Auditoria de folha · nov/2026','Relatório entregue em 30/11/2026','Concluído']],links:['Documentos da empresa','Agendar reunião']}
+};
+function portal(k){document.querySelectorAll('#abasPortal button').forEach(function(b){b.classList.toggle('on',b.dataset.p===k)});var p=PORTAL[k],h='<div class="cab"><b>Portal do cliente</b><span class="st-pill">Em andamento</span></div><div style="font-size:12px;color:var(--mut);margin-top:10px">'+p.tipo+'</div><h3>'+p.tit+'</h3>';
+  if(p.lista){h+=p.lista.map(function(x){return '<div class="proc"><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div><span class="st-pill" style="height:fit-content'+(x[2]==='Concluído'?';background:#E7F1EA;color:#3E6B4B':'')+'">'+x[2]+'</span></div>'}).join('')}
+  else{h+='<div class="atual"><span style="font-size:12px;color:var(--mut)">Situação atual</span><b>'+p.atual+'</b>'+p.desc+'</div><ul class="trilha">'+p.passos.map(function(s,i){return '<li data-n="'+(i+1)+'" class="'+(s[2]===1?'ok':(s[2]===2?'agora':''))+'"><b>'+s[0]+'</b><small>'+s[1]+'</small>'+(s[3]?'<small class="orig">'+s[3]+'</small>':'')+'</li>'}).join('')+'</ul>';
+  h+='<div class="pend"><b>Documentos pendentes</b>'+p.pend.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'}
+  h+='<div class="rod">'+p.links.map(function(l){return '<span>'+l+' ›</span>'}).join('')+'</div><div class="upd">Última atualização: 10/12/2026 às 14:32 · Origem: '+(k==='apos'?'consulta ao Meu INSS pelo escritório':'escritório')+'</div>';
+  $('tela').innerHTML=h}
+
+
+
+/* ===== janelas e botões ===== */
+var ZAP='5519992469619'; // número do escritório com DDD, ex.: 5519999999999 (a informar)
+function abre(h){$('modC').innerHTML=h;$('mod').hidden=false;document.body.style.overflow='hidden';var f=$('modC').querySelector('input,button');if(f)try{f.focus()}catch(e){}}
+function fecha(){$('mod').hidden=true;document.body.style.overflow=''}
+document.querySelectorAll('[data-fecha]').forEach(function(b){b.onclick=fecha});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mod').hidden)fecha()});
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var nota='';
+function chips(id,arr,sel){return '<div class="chips" id="'+id+'">'+arr.map(function(x){var v=typeof x==='string'?x:x.v;return '<button type="button" data-v="'+esc(v)+'"'+(x.off?' disabled':'')+(v===sel?' class="on"':'')+'>'+(x.h||esc(v))+'</button>'}).join('')+'</div>'}
+function ligaChips(id,cb){var c=$(id);if(!c)return;c.onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;c.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});c.dataset.v=b.dataset.v;if(cb)cb(b.dataset.v)}}
+function dias(){var out=[],d=new Date(),sem=['dom','seg','ter','qua','qui','sex','sáb'];d.setDate(d.getDate()+1);while(out.length<8){if(d.getDay()%6){out.push({v:d.getDate()+'/'+(d.getMonth()+1),h:sem[d.getDay()]+'<small>'+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'</small>'})}d.setDate(d.getDate()+1)}return out}
+function horas(dia){var hs=['09:00','10:00','11:00','14:00','15:00','16:00','17:00'],n=0;for(var i=0;i<dia.length;i++)n+=dia.charCodeAt(i);return hs.map(function(h,i){return {v:h,off:(i*7+n)%5===0}})}
+
+function agendar(pre){
+  var ds=dias();
+  abre('<h3>Agendar atendimento</h3><p class="mut">Escolha o assunto, o formato e o melhor horário.</p>'+
+  '<div class="grupo"><label>Assunto</label>'+chips('gA',['Aposentadoria e INSS','Direitos do trabalhador','Para minha empresa'],pre||'')+'</div>'+
+  '<div class="grupo"><label>Formato</label>'+chips('gF',['Presencial','On-line (vídeo)'],'On-line (vídeo)')+'</div>'+
+  '<div class="grupo"><label>Dia</label>'+chips('gD',ds,'')+'</div>'+
+  '<div class="grupo" id="boxH"><label>Horário</label><div class="mut" style="margin:0">Escolha um dia primeiro.</div></div>'+
+  '<div class="linha2"><div class="grupo"><label for="aNome">Seu nome</label><input id="aNome" autocomplete="name"></div><div class="grupo"><label for="aTel">WhatsApp</label><input id="aTel" inputmode="tel" placeholder="(00) 00000-0000"></div></div>'+
+  '<div class="grupo"><label for="aParte">Nome da outra parte (empresa ou pessoa)</label><input id="aParte" placeholder="Ex.: nome do empregador"><div class="dica">Usamos só para verificar conflito de interesses.</div></div>'+
+  '<label class="aceite"><input type="checkbox" id="aOk"> Autorizo o uso destes dados para o agendamento, conforme a Política de privacidade (LGPD).</label>'+
+  '<div class="erro" id="aErr"></div><button class="btn" id="aEnv" type="button">Solicitar agendamento</button>'+nota);
+  $('gF').dataset.v='On-line (vídeo)';if(pre)$('gA').dataset.v=pre;
+  ligaChips('gA');ligaChips('gF');
+  ligaChips('gD',function(d){$('boxH').innerHTML='<label>Horário</label>'+chips('gH',horas(d),'');ligaChips('gH')});
+  $('aEnv').onclick=function(){
+    var A=$('gA').dataset.v,F=$('gF').dataset.v,D=$('gD').dataset.v,H=$('gH')&&$('gH').dataset.v,N=$('aNome').value.trim(),T=$('aTel').value.trim();
+    var falta=!A?'o assunto':!D?'o dia':!H?'o horário':!N?'seu nome':T.replace(/\D/g,'').length<10?'um WhatsApp com DDD':!$('aOk').checked?'a autorização (LGPD)':'';
+    if(falta){$('aErr').textContent='Falta informar '+falta+'.';return}
+    var resp=A==='Para minha empresa'?'Dra. Patrícia':'Dra. Stella';
+    var txt='Olá! Gostaria de agendar um atendimento pelo site do escritório Martins & Martins.\nAssunto: '+A+'\nFormato: '+F+'\nDia: '+D+' às '+H+'\nNome: '+N+'\nWhatsApp: '+T+($('aParte').value.trim()?'\nOutra parte: '+$('aParte').value.trim():'');
+    abre('<h3>Quase pronto!</h3><p class="mut">Toque no botão para enviar o seu pedido ao escritório. A '+resp+' confirma o horário pelo WhatsApp.</p><div class="resumo"><div><b>Assunto</b>'+esc(A)+'</div><div><b>Com</b>'+resp+'</div><div><b>Formato</b>'+esc(F)+'</div><div><b>Quando</b>'+esc(D)+' às '+esc(H)+'</div><div><b>WhatsApp</b>'+esc(T)+'</div></div><a class="btn" id="agZap" target="_blank" rel="noopener" href="https://wa.me/'+ZAP+'?text='+encodeURIComponent(txt)+'">Enviar pedido pelo WhatsApp</a>');
+  };
+}
+
+function zap(){
+  var A=['Aposentadoria e INSS','Rescisão e direitos do trabalhador','Assunto da minha empresa','Outro assunto'];
+  abre('<h3>Falar pelo WhatsApp</h3><p class="mut">Escolha o assunto e envie a mensagem pronta para o escritório.</p>'+chips('gZ',A,A[0])+'<div class="bolha" id="zMsg"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="zAbre" target="_blank" rel="noopener" href="#">Abrir o WhatsApp</a><button class="btn linha" id="zAg" type="button">Prefiro agendar</button></div><div class="demo-nota" id="zNota">'+''+'</div>');
+  function msg(a){return 'Olá! Vim pelo site do escritório Martins & Martins.\nGostaria de atendimento sobre: '+a+'.'}
+  $('gZ').dataset.v=A[0];$('zMsg').textContent=msg(A[0]);
+  ligaChips('gZ',function(a){$('zMsg').textContent=msg(a)});
+  function lk(){$('zAbre').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(msg($('gZ').dataset.v))}lk();$('gZ').addEventListener('click',function(){setTimeout(lk,0)});
+  $('zAbre').onclick=function(e){if(ZAP)return;e.preventDefault();{$('zNota').style.color='#8A6A2E';$('zNota').textContent='Pronto! Na versão final, o WhatsApp do escritório abre agora com esta mensagem. Falta só o número oficial.'}};
+  $('zAg').onclick=function(){agendar()};
+}
+
+function login(){
+  abre('<h3>Área do cliente</h3><p class="mut">Em breve, os clientes do escritório vão acompanhar o andamento do processo por aqui.</p><p style="font-size:14.5px">Enquanto isso, para saber do seu caso, fale com o escritório pelo WhatsApp.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="lZap" type="button">Falar pelo WhatsApp</button></div>');
+  $('lZap').onclick=function(){zap()};
+}
+
+function msgForm(){zap()}
+function textoLegal(t){abre('<h3>'+t+'</h3><p class="mut">Texto definitivo a ser redigido e aprovado pelas advogadas.</p><p style="font-size:14.5px">'+(t==='Política de privacidade'?'Explica quais dados pessoais o escritório coleta (no agendamento, nos simuladores e na área do cliente), para que são usados, por quanto tempo ficam guardados e como pedir correção ou exclusão, conforme a LGPD. Os simuladores fazem as contas no próprio aparelho e não guardam os dados digitados.':'Explica que as informações e simuladores do site têm caráter informativo, não constituem parecer jurídico e não substituem a análise individual do caso pelas advogadas.')+'</p>')}
+
+/* ===== assistente virtual (triagem) ===== */
+(function(){
+var M=$('botMsgs'),O=$('botOp'),F=$('botIn'),T=$('botTx'),D={},espera=null,iniciado=false;
+function rola(){M.scrollTop=M.scrollHeight}
+function fala(t,cls){var d=document.createElement('div');d.className='bm '+(cls||'b');d.textContent=t;M.appendChild(d);rola();return d}
+function bot(txts,depois){O.innerHTML='';F.hidden=true;var i=0;(function prox(){if(i>=txts.length){depois&&depois();return}var dg=document.createElement('div');dg.className='bm b';dg.innerHTML='<span class="digita"><i></i><i></i><i></i></span>';M.appendChild(dg);rola();setTimeout(function(){dg.remove();fala(txts[i++]);prox()},Math.min(900,300+txts[i].length*6))})()}
+function ops(arr,cb){O.innerHTML='';F.hidden=true;arr.forEach(function(a){var b=document.createElement('button');b.type='button';b.textContent=a;b.onclick=function(){fala(a,'u');cb(a)};O.appendChild(b)})}
+function pede(ph,valida,cb,tipo){O.innerHTML='';F.hidden=false;T.value='';T.placeholder=ph;T.inputMode=tipo||'text';setTimeout(function(){try{T.focus()}catch(e){}},50);espera=function(v){var e=valida?valida(v):'';if(e){fala(e);return}F.hidden=true;fala(v,'u');cb(v)}}
+F.onsubmit=function(e){e.preventDefault();var v=T.value.trim();if(!v||!espera)return;espera(v)};
+function abrir(){$('bot').hidden=false;$('botAbre').style.display='none';if(!iniciado){iniciado=true;comeca()}}
+function fechar(){$('bot').hidden=true;$('botAbre').style.display=''}
+$('botAbre').onclick=abrir;$('botX').onclick=fechar;
+window.abrirBot=abrir;
+function comeca(){D={};M.innerHTML='';fala('Ao continuar, você concorda com o uso das informações para o seu atendimento (LGPD). O assistente não dá parecer jurídico: quem analisa o caso é a advogada.','aviso');
+  bot(['Olá! Sou a assistente virtual do escritório Martins & Martins.','Vou fazer algumas perguntas rápidas para organizar o seu atendimento. Como posso te chamar?'],function(){pede('Seu nome',function(v){return v.length<2?'Pode me dizer seu nome?':''},function(v){D.nome=v.split(' ')[0];D.nomeC=v;
+    bot(['Prazer, '+D.nome+'! O atendimento é para:'],function(){ops(['Para mim','Para minha empresa'],function(a){a==='Para mim'?pessoa():empresa()})})})})}
+function pessoa(){D.tipo='Pessoa física';D.adv='Dra. Stella';
+  bot(['Sobre qual assunto você quer falar?'],function(){ops(['Aposentadoria ou INSS','Rescisão ou direitos do trabalho','Outro assunto'],function(a){D.assunto=a;
+    if(a==='Aposentadoria ou INSS')inss();else if(a==='Outro assunto')outro();else trabalho()})})}
+function inss(){bot(['Qual a sua idade?'],function(){pede('Ex.: 58',function(v){var n=parseInt(v,10);return !(n>=14&&n<=100)?'Me diga a idade só com números, por favor.':''},function(v){D.idade=parseInt(v,10)+' anos';
+  bot(['E quanto tempo de contribuição, mais ou menos?'],function(){ops(['Menos de 15 anos','15 a 25 anos','25 a 35 anos','Mais de 35 anos','Não sei'],function(a){D.contrib=a;
+    bot(['Você já fez algum pedido no INSS?'],function(){ops(['Ainda não','Sim, está em análise','Sim, foi negado'],function(a){D.inss=a;if(a==='Sim, foi negado')D.obs='Pedido negado: existe prazo para recurso. A advogada vai avaliar com prioridade.';contato()})})})})},'numeric')})}
+function trabalho(){bot(['Você ainda trabalha na empresa?'],function(){ops(['Sim','Saí há menos de 2 anos','Saí há mais de 2 anos'],function(a){D.vinculo=a;if(a==='Saí há mais de 2 anos')D.obs='Saída há mais de 2 anos: há prazos na Justiça do Trabalho. A advogada vai verificar o seu caso.';
+  bot(['Qual o principal ponto que você quer entender?'],function(){ops(['Verbas da rescisão','Horas extras','FGTS','Outro'],function(a){D.ponto=a;
+    bot(['Qual o nome da empresa? É só para verificarmos se não há conflito de interesses.'],function(){pede('Nome da empresa',null,function(v){D.parte=v;contato()})})})})})})}
+function outro(){bot(['Conte em poucas palavras como podemos ajudar.'],function(){pede('Escreva aqui',function(v){return v.length<5?'Pode contar um pouco mais?':''},function(v){D.relato=v;contato()})})}
+function empresa(){D.tipo='Empresa';D.adv='Dra. Patrícia';
+  bot(['Qual o nome da empresa?'],function(){pede('Nome da empresa',null,function(v){D.empresa=v;
+    bot(['Quantos funcionários a empresa tem?'],function(){ops(['Até 10','11 a 50','Mais de 50'],function(a){D.func=a;
+      bot(['Do que a empresa precisa agora?'],function(){ops(['Consultoria preventiva','Advertência ou desligamento','Defesa em processo','Auditoria trabalhista'],function(a){D.assunto=a;contato()})})})})})})}
+function contato0(){bot(['Para a advogada retornar, qual o seu WhatsApp com DDD?'],function(){pede('(00) 00000-0000',function(v){return v.replace(/\D/g,'').length<10?'Confira o número com DDD, por favor.':''},function(v){D.tel=v;fim()},'tel')})}
+function contato(){contato0()}
+function linhas(){var L=[['Nome',D.nomeC],['Atendimento',D.tipo],['Empresa',D.empresa],['Funcionários',D.func],['Assunto',D.assunto],['Idade',D.idade],['Contribuição',D.contrib],['Pedido no INSS',D.inss],['Vínculo',D.vinculo],['Ponto principal',D.ponto],['Outra parte',D.parte],['Relato',D.relato],['Documentos',D.docs],['WhatsApp',D.tel]];return L.filter(function(x){return x[1]})}
+function fim(){
+  bot(['Pronto, '+D.nome+'! Organizei as suas informações para a '+D.adv+':'],function(){
+    var r=document.createElement('div');r.className='bm res';linhas().forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0]+': ';d.appendChild(b);d.appendChild(document.createTextNode(x[1]));r.appendChild(d)});M.appendChild(r);
+    if(D.obs)fala(D.obs);
+    bot(['Agora é só escolher como prefere seguir. Se tiver documentos, você pode mandar direto na conversa do WhatsApp. A advogada analisa o caso e te orienta.'],function(){
+      O.innerHTML='';var txt='Olá! Fiz a triagem pelo site do escritório Martins & Martins.\n'+linhas().map(function(x){return x[0]+': '+x[1]}).join('\n');
+      var a=document.createElement('a');a.className='pri';a.textContent='Enviar para a advogada pelo WhatsApp';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(txt);O.appendChild(a);
+      var b1=document.createElement('button');b1.type='button';b1.textContent='Agendar atendimento';b1.onclick=function(){fechar();agendar(D.tipo==='Empresa'?'Para minha empresa':(D.assunto==='Aposentadoria ou INSS'?'Aposentadoria e INSS':'Direitos do trabalhador'))};O.appendChild(b1);
+      var b2=document.createElement('button');b2.type='button';b2.textContent='Recomeçar';b2.onclick=comeca;O.appendChild(b2);
+    })})}
+})();
+
+document.addEventListener('click',function(e){var a=e.target.closest('[data-acao]');if(!a)return;e.preventDefault();$('menu').classList.remove('aberto');
+  var k=a.dataset.acao;
+  if(k==='bot')window.abrirBot();else if(k==='agendar')agendar();else if(k==='zap')zap();else if(k==='login')login();else if(k==='msg')msgForm();
+  else if(k==='end')alertaSimples('Endereço do escritório: a informar pelas advogadas.');
+  else if(k==='redes')alertaSimples('Links do Instagram, Facebook e LinkedIn do escritório: a informar.');
+  else if(k==='priv')textoLegal('Política de privacidade');else if(k==='termos')textoLegal('Termos de uso')});
+})();
+</script>
+</body>
+</html>

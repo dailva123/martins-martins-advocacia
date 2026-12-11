@@ -408,6 +408,66 @@ nav a{white-space:nowrap}
 .logo-hero{display:block;width:179px;height:auto;margin:0 0 26px}
 @media (max-width:560px){.adv{flex-direction:column;gap:14px}.adv .foto,.adv.destaque .foto{width:110px;height:110px;aspect-ratio:auto;max-width:none}}
 .equipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}.membro{background:#fff;border:1px solid var(--linha);border-top:2px solid var(--ouro)}.membro img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center top}.membro-txt{padding:20px 22px 24px}.membro-txt h3{font-size:21px;margin:0;color:var(--ouroEsc)}.membro-txt .area{color:var(--ouroEsc);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:6px 0 10px}.membro-txt p{margin:0;color:var(--mut);font-size:14.5px}.membro-txt .oab{font-size:12.5px;color:var(--mut);margin-top:12px}@media (max-width:900px){.equipe{grid-template-columns:1fr;max-width:560px}}
+
+/* ===== tema escuro (pedido da Dra. Patrícia) ===== */
+:root{--bg1:#0F0F0F;--bg2:#161616;--card:#1C1C1C;--card2:#222;--ln:#2E2C28;--tx1:#F1ECE3;--tx2:#B5AEA2;--mut:#A39C90;--linha:#2E2C28;--claro:#161616;--claro2:#222;--branco:#1C1C1C}
+html,body{background:var(--bg1);color:var(--tx1)}
+.sec{background:var(--bg1)}
+.sec:nth-of-type(even){background:var(--bg2)}
+.escuro{background:var(--bg2)}
+h2,.sec h2{color:var(--tx1)!important}
+.lead,.sec .lead{color:var(--tx2)!important}
+.sub-tit span{background:var(--ln)}
+.card,.membro,.form,.check{background:var(--card)!important;border-color:var(--ln)!important;color:var(--tx1)}
+.card h3{color:var(--tx1)!important}
+.card p,.card ul,.card li{color:var(--tx2)!important}
+#voce .card,#empresa .card,.membro{border-top:1px solid var(--ouro)!important}
+.passos b{color:var(--ouro)}.passos span{color:var(--tx2)}
+.passos div{border-top-color:var(--ouro)}
+.abas{border-bottom-color:var(--ln)!important}
+.abas button{color:var(--tx2)!important;background:transparent!important}
+.abas button.on{color:var(--tx1)!important;border-bottom-color:var(--ouro)!important}
+label{color:var(--tx2)}
+input,select,textarea{background:#121212!important;color:var(--tx1)!important;border-color:#3A3732!important}
+input::placeholder,textarea::placeholder{color:#6F6A62}
+input:focus,select:focus,textarea:focus{border-color:var(--ouro)!important;box-shadow:0 0 0 3px rgba(198,166,107,.18)!important}
+.dica{color:#8E887D}
+.btn{background:var(--ouro)!important;color:#111!important}
+.btn:hover{filter:brightness(1.08)}
+.btn.linha{background:transparent!important;color:var(--tx1)!important;border:1px solid #4A463F!important}
+.resultado{background:#141414!important;color:var(--tx1)!important;border-color:var(--ln)!important;border-top-color:var(--ouro)!important}
+.resultado h3{color:var(--ouro)!important}
+.resultado p[style]{color:var(--tx2)!important}
+.resultado td{border-bottom-color:#262421!important}
+.resultado tr.tot td{color:var(--tx1)!important;border-top-color:var(--ouro)!important}
+.resultado .nota,.resultado .vazio{color:#8E887D!important}
+.regra{background:#1A1A1A!important;border-color:var(--ln)!important}
+.regra b{color:var(--tx1)!important}.regra small{color:#8E887D!important}
+.regra.ok{background:rgba(78,125,91,.14)!important;border-color:#3F5E47!important}.regra.ok .st{color:#9CCBA8!important}
+.regra .st.no{color:#E0C48E!important}
+.cmp div{background:#1A1A1A;border-color:var(--ln)!important}.cmp b{color:var(--tx1)!important}
+.fale{border-top-color:#262421!important;color:var(--tx2)!important}.fale a{color:var(--ouro)!important}
+.faq{border-top-color:var(--ln)}.faq details{border-bottom-color:var(--ln)}.faq summary{color:var(--tx1)}.faq details p{color:var(--tx2)}
+.membro-txt h3{color:var(--ouro)!important}.membro-txt .area{color:var(--ouro)}.membro-txt p,.membro-txt .oab{color:var(--tx2)}
+.card.atalho:hover{box-shadow:0 10px 26px rgba(0,0,0,.5);border-color:#4A463F!important}
+.ir2{color:var(--ouro)}
+.card[style*="claro2"]{background:#1A1A1A!important;color:#8E887D!important}
+.mod-cx{background:#161616;color:var(--tx1)}
+.mod-cx .mut,.mod-cx p{color:var(--tx2)}
+.chips button{background:#121212;border-color:#3A3732;color:var(--tx1)}
+.chips button.on{background:var(--ouro);border-color:var(--ouro);color:#111}
+.resumo{background:#1E1E1E;color:var(--tx1)}.resumo b{color:#8E887D}
+.bolha{background:#1E1E1E;color:var(--tx1)}
+.aceite{color:var(--tx2)}
+.bot{background:#141414}
+.bot-msgs{background:#141414}
+.bm.b,.bm.res{background:#1E1E1E;border-color:var(--ln);color:var(--tx1)}
+.bm.u{background:var(--ouro);color:#111}
+.bot-op,.bot-in{background:#161616;border-top-color:var(--ln)}
+.bot-op button,.bot-op a{background:transparent;color:var(--tx1);border-color:var(--ouro)}
+.bot-op button:hover,.bot-op a:hover,.bot-op .pri{background:var(--ouro)!important;color:#111!important;border-color:var(--ouro)!important}
+.bot-in button{background:var(--ouro);color:#111}
+.perg{border-bottom-color:var(--ln)}
 </style>
 </head>
 <body>
@@ -646,7 +706,7 @@ nav a{white-space:nowrap}
 </div></section>
 
 <!-- ADVOGADAS -->
-<section class="sec" id="advogadas" style="background:var(--branco)"><div class="c">
+<section class="sec" id="advogadas"><div class="c">
   <div class="eyebrow">Equipe</div>
   <h2>Nossa equipe</h2>
   <p class="lead">Atendimento próximo e individualizado, com a experiência de quem conhece a área há muitos anos.</p>
@@ -666,7 +726,7 @@ nav a{white-space:nowrap}
 </div></section>
 
 <!-- DÚVIDAS -->
-<section class="sec" id="duvidas" style="background:var(--branco)"><div class="c">
+<section class="sec" id="duvidas"><div class="c">
   <div class="eyebrow">Dúvidas frequentes</div>
   <h2>Perguntas comuns</h2>
   <div class="faq"><details><summary>Preciso pagar para usar os simuladores?</summary><p>Não. Os simuladores são gratuitos e informativos. Eles mostram uma estimativa com base nos dados informados e não substituem a análise do seu caso.</p></details><details><summary>Os simuladores garantem que eu tenho direito?</summary><p>Não. O resultado é uma estimativa. O direito depende da análise dos documentos, como o CNIS, holerites e TRCT, feita pela advogada.</p></details><details><summary>Quais documentos devo separar para a aposentadoria?</summary><p>Documento com foto, CPF, comprovante de endereço, carteiras de trabalho e o extrato do CNIS, que você baixa no Meu INSS. A advogada orienta o que mais for necessário.</p></details><details><summary>Quais documentos devo separar para uma rescisão?</summary><p>Contrato ou carteira de trabalho, holerites, TRCT (termo de rescisão) e extrato do FGTS. Se não tiver algum, a advogada orienta como conseguir.</p></details><details><summary>O atendimento pode ser on-line?</summary><p>Sim. O atendimento pode ser presencial ou por vídeo. Você escolhe no agendamento.</p></details><details><summary>Vocês pedem a minha senha do Meu INSS?</summary><p>Não. O escritório nunca pede a sua senha do Meu INSS.</p></details><details><summary>Como acompanho o meu processo?</summary><p>Depois da contratação, você recebe acesso à Área do cliente, onde vê a etapa atual, a data e a origem de cada atualização e as próximas providências.</p></details><details><summary>A empresa pode contratar uma consultoria preventiva?</summary><p>Sim. O escritório atende empresas com orientação no dia a dia, revisão de documentos, advertências, desligamentos e auditoria trabalhista.</p></details></div>

@@ -87,10 +87,11 @@ footer b{color:var(--tx);font-weight:600} footer em{color:var(--ouro);font-style
       <label for="lEmail">E-mail</label><input id="lEmail" type="email" autocomplete="username" required>
       <label for="lSenha">Senha</label><input id="lSenha" type="password" autocomplete="current-password" required>
       <div style="margin-top:16px" class="linha esp"><button class="btn" type="submit">Entrar</button><button class="link" type="button" id="esqueci">Esqueci a senha</button></div>
+      <button class="btn sec" type="button" id="primeiro" style="width:100%;margin-top:14px">Primeiro acesso: criar minha senha</button>
     </form>
     <div class="msg" id="mLogin"></div>
   </div>
-  <p class="mut" style="font-size:13.5px;text-align:center">Primeiro acesso? Você recebe um e-mail do escritório com o link para criar a sua senha. A senha precisa ter pelo menos 8 caracteres, com letra maiúscula, letra minúscula e número. Não recebeu? <a href="#" id="zapLogin">Fale com o escritório</a>.</p>
+  <p class="mut" style="font-size:13.5px;text-align:center">Primeiro acesso? Digite o seu e-mail acima e clique em "Primeiro acesso: criar minha senha". Você recebe um link por e-mail. A senha precisa ter pelo menos 8 caracteres, com letra maiúscula, letra minúscula e número. Não recebeu? <a href="#" id="zapLogin">Fale com o escritório</a>.</p>
 </section>
 
 <!-- cliente -->
@@ -212,6 +213,11 @@ $('sair').onclick = function(){auth.signOut()};
 $('fLogin').onsubmit = function(e){
   e.preventDefault();
   auth.signInWithEmailAndPassword($('lEmail').value.trim(),$('lSenha').value).catch(function(er){aviso('mLogin',erroTxt(er))});
+};
+$('primeiro').onclick = function(){
+  var em=$('lEmail').value.trim();
+  if(!em){aviso('mLogin','Digite o seu e-mail no campo acima e clique de novo em "Primeiro acesso".');return}
+  auth.sendPasswordResetEmail(em).then(function(){aviso('mLogin','Pronto! Se o seu e-mail estiver cadastrado no escritório, você vai receber um link para criar a sua senha. Confira também o lixo eletrônico.',true)}).catch(function(er){aviso('mLogin',erroTxt(er))});
 };
 $('esqueci').onclick = function(){
   var em=$('lEmail').value.trim();

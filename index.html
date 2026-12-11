@@ -436,7 +436,7 @@ nav a{white-space:nowrap}
     <a href="#voce">Trabalhadores e aposentados ›</a>
     <a href="#empresa">Empresas ›</a>
     <a href="#contato" data-acao="agendar">Agendar atendimento</a>
-    <a href="#" data-acao="bot">Atendimento virtual</a>
+    <a href="#" data-acao="bot">Fazer triagem do meu caso</a>
   </div>
 </div></section>
 
@@ -645,7 +645,7 @@ nav a{white-space:nowrap}
   <div class="eyebrow">Equipe</div>
   <h2>Nossa equipe</h2>
   <p class="lead">Atendimento próximo e individualizado, com a experiência de quem conhece a área há muitos anos.</p>
-  <div class="card adv destaque"><div class="foto">P</div><div><h3>Dr. Paulo Antonio Martins Palmeira</h3><div class="area">Advogado e contador</div><p>Acompanha casos do escritório e contribui com a experiência em Direito e em contabilidade, que dá ainda mais segurança à análise de cálculos trabalhistas e previdenciários.</p><div class="oab">OAB/SP 205.155<br>CRC 134.308</div></div></div>
+  <div class="card adv destaque"><div class="foto">P</div><div><h3>Dr. Paulo Antonio Martins Palmeira</h3><div class="area">Advogado e contador</div><p>Sua longa trajetória no Direito e na contabilidade é a base do escritório e a referência que inspira o trabalho da família Martins Palmeira.</p><div class="oab">OAB/SP 205.155<br>CRC 134.308</div></div></div>
   <div class="grid2">
     <div class="card adv"><div class="foto">P</div><div><h3>Dra. Patrícia Martins Palmeira</h3><div class="area">Advogada e contadora</div><p>Atendimento a trabalhadores, aposentados e empresas, com orientação e acompanhamento em cada etapa.</p><div class="oab">OAB/SP 502.839<br>CRC 305.152</div></div></div>
     <div class="card adv"><div class="foto">S</div><div><h3>Dra. Stella Martins Palmeira</h3><div class="area">Advogada e contadora</div><p>Atendimento a trabalhadores, aposentados e empresas, com orientação e acompanhamento em cada etapa.</p><div class="oab">OAB/SP 408.434<br>CRC 308.853</div></div></div>
@@ -697,9 +697,9 @@ nav a{white-space:nowrap}
 </div></footer>
 
 <div class="mod" id="mod" hidden><div class="mod-bg" data-fecha></div><div class="mod-cx" role="dialog" aria-modal="true"><button class="mod-x" data-fecha aria-label="Fechar">×</button><div id="modC"></div></div></div>
-<button class="botao-bot" id="botAbre" type="button" aria-label="Atendimento virtual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12.5 11h.01M16.5 11h.01"/></svg><span>Atendimento virtual</span></button>
+<button class="botao-bot" id="botAbre" type="button" aria-label="Atendimento virtual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12.5 11h.01M16.5 11h.01"/></svg><span>Triagem do seu caso</span></button>
 <div class="bot" id="bot" hidden role="dialog" aria-label="Atendimento virtual">
-  <div class="bot-top"><div><b>Atendimento virtual</b><small>Martins &amp; Martins Advocacia</small></div><button type="button" id="botX" aria-label="Fechar">×</button></div>
+  <div class="bot-top"><div><b>Triagem do seu caso</b><small>Martins &amp; Martins Advocacia</small></div><button type="button" id="botX" aria-label="Fechar">×</button></div>
   <div class="bot-msgs" id="botMsgs" aria-live="polite"></div>
   <div class="bot-op" id="botOp"></div>
   <form class="bot-in" id="botIn" hidden><input id="botTx" autocomplete="off" placeholder="Digite aqui"><button type="submit">Enviar</button></form>
@@ -802,7 +802,7 @@ $('btnResc').onclick=function(){
   h+='<p class="nota">Memória de cálculo: salário ÷ 30 por dia; aviso-prévio de 30 dias + 3 por ano completo (até 90), projetado para 13º e férias quando indenizado; meses com 15 dias ou mais contam como inteiros; FGTS estimado em 8% do salário por mês, com 13º, quando não informado. Não inclui descontos de INSS e IR, horas extras, adicionais nem regras de convenção coletiva. Resultado informativo, sem conclusão jurídica sobre o seu caso.</p>'+fale;
   $('rResc').innerHTML=h;
 };
-$('btnTrct').onclick=function(){var t='Olá! Fiz a simulação de rescisão no site do escritório Martins & Martins e gostaria de enviar o meu TRCT para conferência.';window.open('https://wa.me/'+ZAP_STELLA+'?text='+encodeURIComponent(t),'_blank','noopener')};
+$('btnTrct').onclick=function(){var t='TRIAGEM TRABALHISTA\nOlá! Fiz a simulação de rescisão no site do escritório Martins & Martins e gostaria de enviar o meu TRCT para conferência.';window.open('https://wa.me/'+ZAP_STELLA+'?text='+encodeURIComponent(t),'_blank','noopener')};
 function alertaSimples(m){var x=document.createElement('div');x.textContent=m;x.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1B1A18;color:#EDE8E0;border:1px solid #B59A6A;padding:12px 16px;border-radius:14px;font-size:14px;z-index:60;max-width:88vw;text-align:center';document.body.appendChild(x);setTimeout(function(){x.remove()},4200)}
 
 
@@ -927,7 +927,7 @@ function agendar(pre){
     var falta=!A?'o assunto':!D?'o dia':!H?'o horário':!N?'seu nome':T.replace(/\D/g,'').length<10?'um WhatsApp com DDD':!$('aOk').checked?'a autorização (LGPD)':'';
     if(falta){$('aErr').textContent='Falta informar '+falta+'.';return}
     
-    var txt='Olá! Gostaria de agendar um atendimento pelo site do escritório Martins & Martins.\nAssunto: '+A+'\nFormato: '+F+'\nDia: '+D+' às '+H+'\nNome: '+N+'\nWhatsApp: '+T+($('aParte').value.trim()?'\nOutra parte: '+$('aParte').value.trim():'');
+    var txt='TRIAGEM '+(A==='Aposentadoria e INSS'?'PREVIDENCIÁRIO':'TRABALHISTA')+'\nOlá! Gostaria de agendar um atendimento pelo site do escritório Martins & Martins.\nAssunto: '+A+'\nFormato: '+F+'\nDia: '+D+' às '+H+'\nNome: '+N+'\nWhatsApp: '+T+($('aParte').value.trim()?'\nOutra parte: '+$('aParte').value.trim():'');
     abre('<h3>Quase pronto!</h3><p class="mut">Toque no botão para enviar o seu pedido ao escritório. O escritório confirma o horário pelo WhatsApp.</p><div class="resumo"><div><b>Assunto</b>'+esc(A)+'</div><div><b>Formato</b>'+esc(F)+'</div><div><b>Quando</b>'+esc(D)+' às '+esc(H)+'</div><div><b>WhatsApp</b>'+esc(T)+'</div></div><a class="btn" id="agZap" target="_blank" rel="noopener" href="https://wa.me/'+zapDe(A==='Para minha empresa')+'?text='+encodeURIComponent(txt)+'">Enviar pedido pelo WhatsApp</a>');
   };
 }
@@ -935,7 +935,7 @@ function agendar(pre){
 function zap(){
   var A=['Aposentadoria e INSS','Rescisão e direitos do trabalhador','Assunto da minha empresa','Outro assunto'];
   abre('<h3>Falar pelo WhatsApp</h3><p class="mut">Escolha o assunto. A mensagem vai pronta para o escritório.</p>'+chips('gZ',A,A[0])+'<div class="bolha" id="zMsg"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="zAbre" target="_blank" rel="noopener" href="#">Abrir o WhatsApp</a><button class="btn linha" id="zAg" type="button">Prefiro agendar</button></div>');
-  function msg(a){return 'Olá! Vim pelo site do escritório Martins & Martins.\nAssunto: '+a+'.'}
+  function msg(a){var ar=a==='Aposentadoria e INSS'?'PREVIDENCIÁRIO':(a==='Outro assunto'?'A DEFINIR':'TRABALHISTA');return 'TRIAGEM '+ar+'\nOlá! Vim pelo site do escritório Martins & Martins.\nAssunto: '+a+'.'}
   function lk(){var a=$('gZ').dataset.v,emp=a==='Assunto da minha empresa';$('zMsg').textContent=msg(a);$('zAbre').href='https://wa.me/'+zapDe(emp)+'?text='+encodeURIComponent(msg(a))}
   $('gZ').dataset.v=A[0];ligaChips('gZ',lk);lk();
   $('zAg').onclick=function(){agendar()};
@@ -964,9 +964,9 @@ $('botAbre').onclick=abrir;$('botX').onclick=fechar;
 window.abrirBot=abrir;
 function comeca(){D={};M.innerHTML='';fala('Ao continuar, você concorda com o uso das informações para o seu atendimento (LGPD). O assistente não dá parecer jurídico: quem analisa o caso é a advogada.','aviso');
   bot(['Olá! Sou a assistente virtual do escritório Martins & Martins.','Vou fazer algumas perguntas rápidas para organizar o seu atendimento. Como posso te chamar?'],function(){pede('Seu nome',function(v){return v.length<2?'Pode me dizer seu nome?':''},function(v){D.nome=v.split(' ')[0];D.nomeC=v;
-    bot(['Prazer, '+D.nome+'! O atendimento é para:'],function(){ops(['Para mim','Para minha empresa'],function(a){a==='Para mim'?pessoa():empresa()})})})})}
+    bot(['Prazer, '+D.nome+'! O seu caso é:'],function(){ops(['Previdenciário (INSS, aposentadoria, benefícios)','Trabalhista (sou trabalhador)','Trabalhista (sou empresa)','Não sei'],function(a){if(/^Previd/.test(a)){D.area='Previdenciário';D.tipo='Pessoa física';D.assunto='Aposentadoria ou INSS';inss()}else if(/trabalhador/.test(a)){D.area='Trabalhista';D.tipo='Pessoa física';D.assunto='Direitos do trabalho';trabalho()}else if(/empresa/.test(a)){D.area='Trabalhista (empresa)';empresa()}else{D.area='A definir';pessoa()}})})})})}
 function pessoa(){D.tipo='Pessoa física';
-  bot(['Sobre qual assunto você quer falar?'],function(){ops(['Aposentadoria ou INSS','Rescisão ou direitos do trabalho','Outro assunto'],function(a){D.assunto=a;
+  bot(['Sem problema! Sobre o que é?'],function(){ops(['Aposentadoria ou INSS','Rescisão ou direitos do trabalho','Outro assunto'],function(a){D.assunto=a;D.area=a==='Aposentadoria ou INSS'?'Previdenciário':(a==='Outro assunto'?'A definir':'Trabalhista');
     if(a==='Aposentadoria ou INSS')inss();else if(a==='Outro assunto')outro();else trabalho()})})}
 function inss(){bot(['Qual a sua idade?'],function(){pede('Ex.: 58',function(v){var n=parseInt(v,10);return !(n>=14&&n<=100)?'Me diga a idade só com números, por favor.':''},function(v){D.idade=parseInt(v,10)+' anos';
   bot(['E quanto tempo de contribuição, mais ou menos?'],function(){ops(['Menos de 15 anos','15 a 25 anos','25 a 35 anos','Mais de 35 anos','Não sei'],function(a){D.contrib=a;
@@ -981,13 +981,13 @@ function empresa(){D.tipo='Empresa';
       bot(['Do que a empresa precisa agora?'],function(){ops(['Consultoria preventiva','Advertência ou desligamento','Defesa em processo','Auditoria trabalhista'],function(a){D.assunto=a;contato()})})})})})})}
 function contato0(){bot(['Para a advogada retornar, qual o seu WhatsApp com DDD?'],function(){pede('(00) 00000-0000',function(v){return v.replace(/\D/g,'').length<10?'Confira o número com DDD, por favor.':''},function(v){D.tel=v;fim()},'tel')})}
 function contato(){contato0()}
-function linhas(){var L=[['Nome',D.nomeC],['Atendimento',D.tipo],['Empresa',D.empresa],['Funcionários',D.func],['Assunto',D.assunto],['Idade',D.idade],['Contribuição',D.contrib],['Pedido no INSS',D.inss],['Vínculo',D.vinculo],['Ponto principal',D.ponto],['Outra parte',D.parte],['Relato',D.relato],['Documentos',D.docs],['WhatsApp',D.tel]];return L.filter(function(x){return x[1]})}
+function linhas(){var L=[['Área',D.area],['Nome',D.nomeC],['Atendimento',D.tipo],['Empresa',D.empresa],['Funcionários',D.func],['Assunto',D.assunto],['Idade',D.idade],['Contribuição',D.contrib],['Pedido no INSS',D.inss],['Vínculo',D.vinculo],['Ponto principal',D.ponto],['Outra parte',D.parte],['Relato',D.relato],['Documentos',D.docs],['WhatsApp',D.tel]];return L.filter(function(x){return x[1]})}
 function fim(){
   bot(['Pronto, '+D.nome+'! Organizei as suas informações para o escritório:'],function(){
     var r=document.createElement('div');r.className='bm res';linhas().forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0]+': ';d.appendChild(b);d.appendChild(document.createTextNode(x[1]));r.appendChild(d)});M.appendChild(r);
     if(D.obs)fala(D.obs);
     bot(['Agora é só escolher como prefere seguir. Se tiver documentos, você pode mandar direto na conversa do WhatsApp. A advogada analisa o caso e te orienta.'],function(){
-      O.innerHTML='';var txt='Olá! Fiz a triagem pelo site do escritório Martins & Martins.\n'+linhas().map(function(x){return x[0]+': '+x[1]}).join('\n');
+      O.innerHTML='';var txt='TRIAGEM '+String(D.area||'').toUpperCase()+'\nOlá! Fiz a triagem pelo site do escritório Martins & Martins.\n'+linhas().map(function(x){return x[0]+': '+x[1]}).join('\n');
       var a=document.createElement('a');a.className='pri';a.textContent='Enviar pelo WhatsApp';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+zapDe(D.tipo==='Empresa')+'?text='+encodeURIComponent(txt);O.appendChild(a);
       var b1=document.createElement('button');b1.type='button';b1.textContent='Agendar atendimento';b1.onclick=function(){fechar();agendar(D.tipo==='Empresa'?'Para minha empresa':(D.assunto==='Aposentadoria ou INSS'?'Aposentadoria e INSS':'Direitos do trabalhador'))};O.appendChild(b1);
       var b2=document.createElement('button');b2.type='button';b2.textContent='Recomeçar';b2.onclick=comeca;O.appendChild(b2);

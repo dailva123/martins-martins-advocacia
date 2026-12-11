@@ -7,16 +7,18 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#121212">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0F0F0F;--bg2:#161616;--card:#1C1C1C;--linha:#2E2B27;--tx:#F1ECE3;--mut:#B5AEA2;--ouro:#C6A66B;--ouroEsc:#98733A;--ok:#7FB38E;--warn:#D8B35E;--erro:#E08A7A}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:15.5px/1.6 Montserrat,system-ui,sans-serif}
-h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;margin:0;line-height:1.2}
+h1,h2,h3{font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.2}
 a{color:var(--ouro)}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--linha);background:var(--bg2);position:sticky;top:0;z-index:5}
-.marca{text-decoration:none;color:var(--ouro);line-height:1.05;font-family:'Playfair Display',Georgia,serif;font-size:19px;letter-spacing:.06em}
-.marca small{display:block;font-family:Montserrat,sans-serif;font-size:9.5px;letter-spacing:.42em}
+.marca{text-decoration:none;color:var(--ouro);line-height:1.05;flex:none}
+.marca b{display:block;font:700 20px Montserrat,'Helvetica Neue',Arial,sans-serif;letter-spacing:.01em;color:var(--ouro);white-space:nowrap}
+.marca small{display:block;font-size:10px;letter-spacing:.42em;color:#9C9488;margin-top:2px}
+@media(max-width:520px){.marca b{font-size:16px}.hdir span{display:none}}
 .hdir{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--mut)}
 main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
 .card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:22px;margin-bottom:16px}
@@ -47,7 +49,7 @@ textarea{min-height:80px;resize:vertical}
 .tag{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--linha);color:var(--mut);white-space:nowrap}
 .tag.ok{color:var(--ok);border-color:#35503d}
 .tag.pend{color:var(--warn);border-color:#5a4a26}
-.etapa{font-family:'Playfair Display',Georgia,serif;font-size:22px;color:var(--ouro)}
+.etapa{font-weight:600;font-size:21px;color:var(--ouro)}
 .tl{position:relative;padding-left:22px}
 .tl:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--linha)}
 .tl li{position:relative}
@@ -67,7 +69,7 @@ footer b{color:var(--tx);font-weight:600} footer em{color:var(--ouro);font-style
 </head>
 <body>
 <header>
-  <a class="marca" href="./">MARTINS &amp; MARTINS<small>ADVOCACIA</small></a>
+  <a class="marca" href="./"><b>MARTINS &amp; MARTINS</b><small>ADVOCACIA</small></a>
   <div class="hdir"><span id="quem"></span><button class="btn sec peq oculto" id="sair" type="button">Sair</button></div>
 </header>
 <main>

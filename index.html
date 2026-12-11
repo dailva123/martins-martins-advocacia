@@ -734,7 +734,7 @@ $('btnResc').onclick=function(){
   h+='<p class="nota">Memória de cálculo: salário ÷ 30 por dia; aviso-prévio de 30 dias + 3 por ano completo (até 90), projetado para 13º e férias quando indenizado; meses com 15 dias ou mais contam como inteiros; FGTS estimado em 8% do salário por mês, com 13º, quando não informado. Não inclui descontos de INSS e IR, horas extras, adicionais nem regras de convenção coletiva. Resultado informativo, sem conclusão jurídica sobre o seu caso.</p>'+fale;
   $('rResc').innerHTML=h;
 };
-$('btnTrct').onclick=function(){var t='Olá! Fiz a simulação de rescisão no site do escritório Martins & Martins e gostaria de enviar o meu TRCT para conferência.';window.open('https://wa.me/'+ZAP_STELLA+'?text='+encodeURIComponent(t),'_blank','noopener')};
+$('btnTrct').onclick=function(){var t='Olá! Para: Dra. Stella.\nFiz a simulação de rescisão no site do escritório Martins & Martins e gostaria de enviar o meu TRCT para conferência.';window.open('https://wa.me/'+ZAP_STELLA+'?text='+encodeURIComponent(t),'_blank','noopener')};
 function alertaSimples(m){var x=document.createElement('div');x.textContent=m;x.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1B1A18;color:#EDE8E0;border:1px solid #B59A6A;padding:12px 16px;border-radius:14px;font-size:14px;z-index:60;max-width:88vw;text-align:center';document.body.appendChild(x);setTimeout(function(){x.remove()},4200)}
 
 /* ===== custo para a empresa ===== */
@@ -804,7 +804,7 @@ function agendar(pre){
     var falta=!A?'o assunto':!D?'o dia':!H?'o horário':!N?'seu nome':T.replace(/\D/g,'').length<10?'um WhatsApp com DDD':!$('aOk').checked?'a autorização (LGPD)':'';
     if(falta){$('aErr').textContent='Falta informar '+falta+'.';return}
     var resp=A==='Para minha empresa'?'Dra. Patrícia':'Dra. Stella';
-    var txt='Olá! Gostaria de agendar um atendimento pelo site do escritório Martins & Martins.\nAssunto: '+A+'\nFormato: '+F+'\nDia: '+D+' às '+H+'\nNome: '+N+'\nWhatsApp: '+T+($('aParte').value.trim()?'\nOutra parte: '+$('aParte').value.trim():'');
+    var txt='Olá! Gostaria de agendar um atendimento pelo site do escritório Martins & Martins.\nPara: '+resp+'\nAssunto: '+A+'\nFormato: '+F+'\nDia: '+D+' às '+H+'\nNome: '+N+'\nWhatsApp: '+T+($('aParte').value.trim()?'\nOutra parte: '+$('aParte').value.trim():'');
     abre('<h3>Quase pronto!</h3><p class="mut">Toque no botão para enviar o seu pedido ao escritório. A '+resp+' confirma o horário pelo WhatsApp.</p><div class="resumo"><div><b>Assunto</b>'+esc(A)+'</div><div><b>Com</b>'+resp+'</div><div><b>Formato</b>'+esc(F)+'</div><div><b>Quando</b>'+esc(D)+' às '+esc(H)+'</div><div><b>WhatsApp</b>'+esc(T)+'</div></div><a class="btn" id="agZap" target="_blank" rel="noopener" href="https://wa.me/'+zapDe(A==='Para minha empresa')+'?text='+encodeURIComponent(txt)+'">Enviar pedido pelo WhatsApp</a>');
   };
 }
@@ -812,7 +812,7 @@ function agendar(pre){
 function zap(){
   var A=['Aposentadoria e INSS','Rescisão e direitos do trabalhador','Assunto da minha empresa','Outro assunto'];
   abre('<h3>Falar pelo WhatsApp</h3><p class="mut">Escolha o assunto. A mensagem vai pronta para a advogada responsável.</p>'+chips('gZ',A,A[0])+'<p class="mut" id="zQuem" style="margin:12px 0 0"></p><div class="bolha" id="zMsg"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="zAbre" target="_blank" rel="noopener" href="#">Abrir o WhatsApp</a><button class="btn linha" id="zAg" type="button">Prefiro agendar</button></div>');
-  function msg(a){return 'Olá! Vim pelo site do escritório Martins & Martins.\nGostaria de atendimento sobre: '+a+'.'}
+  function msg(a){return 'Olá! Vim pelo site do escritório Martins & Martins.\nPara: '+(a==='Assunto da minha empresa'?'Dra. Patrícia':'Dra. Stella')+'\nAssunto: '+a+'.'}
   function lk(){var a=$('gZ').dataset.v,emp=a==='Assunto da minha empresa';$('zMsg').textContent=msg(a);$('zQuem').textContent='Atendimento com a '+(emp?'Dra. Patrícia':'Dra. Stella');$('zAbre').href='https://wa.me/'+zapDe(emp)+'?text='+encodeURIComponent(msg(a))}
   $('gZ').dataset.v=A[0];ligaChips('gZ',lk);lk();
   $('zAg').onclick=function(){agendar()};
@@ -858,7 +858,7 @@ function empresa(){D.tipo='Empresa';D.adv='Dra. Patrícia';
       bot(['Do que a empresa precisa agora?'],function(){ops(['Consultoria preventiva','Advertência ou desligamento','Defesa em processo','Auditoria trabalhista'],function(a){D.assunto=a;contato()})})})})})})}
 function contato0(){bot(['Para a advogada retornar, qual o seu WhatsApp com DDD?'],function(){pede('(00) 00000-0000',function(v){return v.replace(/\D/g,'').length<10?'Confira o número com DDD, por favor.':''},function(v){D.tel=v;fim()},'tel')})}
 function contato(){contato0()}
-function linhas(){var L=[['Nome',D.nomeC],['Atendimento',D.tipo],['Empresa',D.empresa],['Funcionários',D.func],['Assunto',D.assunto],['Idade',D.idade],['Contribuição',D.contrib],['Pedido no INSS',D.inss],['Vínculo',D.vinculo],['Ponto principal',D.ponto],['Outra parte',D.parte],['Relato',D.relato],['Documentos',D.docs],['WhatsApp',D.tel]];return L.filter(function(x){return x[1]})}
+function linhas(){var L=[['Para',D.adv],['Nome',D.nomeC],['Atendimento',D.tipo],['Empresa',D.empresa],['Funcionários',D.func],['Assunto',D.assunto],['Idade',D.idade],['Contribuição',D.contrib],['Pedido no INSS',D.inss],['Vínculo',D.vinculo],['Ponto principal',D.ponto],['Outra parte',D.parte],['Relato',D.relato],['Documentos',D.docs],['WhatsApp',D.tel]];return L.filter(function(x){return x[1]})}
 function fim(){
   bot(['Pronto, '+D.nome+'! Organizei as suas informações para a '+D.adv+':'],function(){
     var r=document.createElement('div');r.className='bm res';linhas().forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0]+': ';d.appendChild(b);d.appendChild(document.createTextNode(x[1]));r.appendChild(d)});M.appendChild(r);

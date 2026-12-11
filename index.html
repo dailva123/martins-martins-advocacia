@@ -364,10 +364,10 @@ h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resul
 @media (max-width:520px){.botao-bot span{display:none}.botao-bot{padding:0;width:50px;height:50px;justify-content:center;right:18px}}
 .bot{position:fixed;right:18px;bottom:18px;z-index:90;width:min(380px,calc(100vw - 24px));height:min(600px,calc(100vh - 36px));background:#fff;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:2px solid var(--ouro);border-radius:10px;overflow:hidden}
 .bot[hidden]{display:none}
-@media (max-width:520px){.bot{right:12px;left:12px;width:auto;bottom:12px;height:calc(100vh - 24px)}}
+@media (max-width:520px){.bot{right:8px;left:8px;width:auto;top:8px;bottom:8px;height:auto;max-height:calc(100dvh - 16px)}}
 .bot-top{display:flex;justify-content:space-between;align-items:center;background:#111;color:#EDE6DA;padding:14px 16px}
 .bot-top b{display:block;font-weight:600;font-size:15px}.bot-top small{color:var(--ouro);font-size:12px}
-.bot-top button{background:none;border:0;color:#BDB6AA;font-size:26px;cursor:pointer;padding:4px 8px}
+.bot-top button{display:flex;align-items:center;gap:6px;background:none;border:1px solid #3A3631;border-radius:999px;color:#EDE6DA;font:500 13px Montserrat,sans-serif;cursor:pointer;padding:7px 13px}.bot-top button:hover{border-color:var(--ouro)}.bot-top button span{font-size:18px;line-height:1}
 .bot-msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:#FAF9F7}
 .bm{max-width:86%;padding:10px 13px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;border-radius:12px}
 .bm.b{background:#fff;border:1px solid var(--linha);align-self:flex-start;border-top-left-radius:3px}
@@ -761,7 +761,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ouro)!important;box-s
 <div class="mod" id="mod" hidden><div class="mod-bg" data-fecha></div><div class="mod-cx" role="dialog" aria-modal="true"><button class="mod-x" data-fecha aria-label="Fechar">×</button><div id="modC"></div></div></div>
 <button class="botao-bot" id="botAbre" type="button" aria-label="Atendimento virtual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12.5 11h.01M16.5 11h.01"/></svg><span>Triagem do seu caso</span></button>
 <div class="bot" id="bot" hidden role="dialog" aria-label="Atendimento virtual">
-  <div class="bot-top"><div><b>Triagem do seu caso</b><small>Martins &amp; Martins Advocacia</small></div><button type="button" id="botX" aria-label="Fechar">×</button></div>
+  <div class="bot-top"><div><b>Triagem do seu caso</b><small>Martins &amp; Martins Advocacia</small></div><button type="button" id="botX" aria-label="Fechar e voltar ao site"><span>×</span> Fechar</button></div>
   <div class="bot-msgs" id="botMsgs" aria-live="polite"></div>
   <div class="bot-op" id="botOp"></div>
   <form class="bot-in" id="botIn" hidden><input id="botTx" autocomplete="off" placeholder="Digite aqui"><button type="submit">Enviar</button></form>
@@ -1022,8 +1022,10 @@ function bot(txts,depois){O.innerHTML='';F.hidden=true;var i=0;(function prox(){
 function ops(arr,cb){O.innerHTML='';F.hidden=true;arr.forEach(function(a){var b=document.createElement('button');b.type='button';b.textContent=a;b.onclick=function(){fala(a,'u');cb(a)};O.appendChild(b)})}
 function pede(ph,valida,cb,tipo){O.innerHTML='';F.hidden=false;T.value='';T.placeholder=ph;T.inputMode=tipo||'text';setTimeout(function(){try{T.focus()}catch(e){}},50);espera=function(v){var e=valida?valida(v):'';if(e){fala(e);return}F.hidden=true;fala(v,'u');cb(v)}}
 F.onsubmit=function(e){e.preventDefault();var v=T.value.trim();if(!v||!espera)return;espera(v)};
-function abrir(){$('bot').hidden=false;$('botAbre').style.display='none';if(!iniciado){iniciado=true;comeca()}}
-function fechar(){$('bot').hidden=true;$('botAbre').style.display=''}
+function abrir(){$('bot').hidden=false;$('botAbre').style.display='none';try{history.pushState({bot:1},'')}catch(e){}if(!iniciado){iniciado=true;comeca()}}
+function fecharBot(){$('bot').hidden=true;$('botAbre').style.display=''}
+function fechar(){if(history.state&&history.state.bot){history.back()}else{fecharBot()}}
+window.addEventListener('popstate',function(){if(!$('bot').hidden)fecharBot()});
 $('botAbre').onclick=abrir;$('botX').onclick=fechar;
 window.abrirBot=abrir;
 function comeca(){D={};M.innerHTML='';fala('Ao continuar, você concorda com o uso das informações para o seu atendimento (LGPD). O assistente não dá parecer jurídico: quem analisa o caso é a advogada.','aviso');

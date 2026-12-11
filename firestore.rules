@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() { return request.auth != null; }
+    function equipe() {
+      return logado() && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/equipe/$(request.auth.token.email.lower()));
+    }
+    match /equipe/{email} {
+      allow read: if logado() && request.auth.token.email.lower() == email;
+      allow write: if false;
+    }
+    match /clientes/{uid} {
+      allow read: if equipe() || (logado() && request.auth.uid == uid);
+      allow write: if equipe();
+      match /andamentos/{id} {
+        allow read: if equipe() || (logado() && request.auth.uid == uid);
+        allow write: if equipe();
+      }
+      match /documentos/{id} {
+        allow read: if equipe() || (logado() && request.auth.uid == uid);
+        allow create, delete: if equipe();
+        allow update: if equipe() || (logado() && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'recebidoEm', 'viaSite'])
+          && request.resource.data.status == 'recebido');
+      }
+    }
+  }
+}

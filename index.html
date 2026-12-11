@@ -500,7 +500,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ouro)!important;box-s
     <a class="hc" href="#simuladores" data-sim="apos"><i>+</i><b>Simulador previdenciário</b><span>Conheça os requisitos de aposentadoria.</span><em>Acessar ferramenta ›</em></a>
     <a class="hc" href="#simuladores" data-sim="resc"><i>+</i><b>Simulador de rescisão</b><span>Simule suas verbas rescisórias.</span><em>Acessar ferramenta ›</em></a>
   </div>
-  <a class="hcli" href="#portal" data-acao="login"><b>Área do cliente</b><span>Em breve: acompanhe o seu processo pelo site.</span></a>
+  <a class="hcli" href="#portal" data-acao="login"><b>Área do cliente</b><span>Acompanhe o seu processo pelo site.</span></a>
   <div class="hlinks">
     <a href="#voce">Trabalhadores e aposentados ›</a>
     <a href="#empresa">Empresas ›</a>
@@ -1008,10 +1008,7 @@ function zap(){
   $('zAg').onclick=function(){agendar()};
 }
 
-function login(){
-  abre('<h3>Área do cliente</h3><p class="mut">Em breve, os clientes do escritório vão acompanhar o andamento do processo por aqui.</p><p style="font-size:14.5px">Enquanto isso, para saber do seu caso, fale com o escritório pelo WhatsApp.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="lZap" type="button">Falar pelo WhatsApp</button></div>');
-  $('lZap').onclick=function(){zap()};
-}
+function login(){location.href='cliente.html'}
 
 function msgForm(){zap()}
 function textoLegal(t){abre('<h3>'+t+'</h3><p class="mut">Texto definitivo a ser redigido e aprovado pelas advogadas.</p><p style="font-size:14.5px">'+(t==='Política de privacidade'?'Explica quais dados pessoais o escritório coleta (no agendamento, nos simuladores e na área do cliente), para que são usados, por quanto tempo ficam guardados e como pedir correção ou exclusão, conforme a LGPD. Os simuladores fazem as contas no próprio aparelho e não guardam os dados digitados.':'Explica que as informações e simuladores do site têm caráter informativo, não constituem parecer jurídico e não substituem a análise individual do caso pelas advogadas.')+'</p>')}

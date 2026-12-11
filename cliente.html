@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Área do cliente | Martins &amp; Martins Advocacia</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#121212">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F0F0F;--bg2:#161616;--card:#1C1C1C;--linha:#2E2B27;--tx:#F1ECE3;--mut:#B5AEA2;--ouro:#C6A66B;--ouroEsc:#98733A;--ok:#7FB38E;--warn:#D8B35E;--erro:#E08A7A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15.5px/1.6 Montserrat,system-ui,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;margin:0;line-height:1.2}
+a{color:var(--ouro)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--linha);background:var(--bg2);position:sticky;top:0;z-index:5}
+.marca{text-decoration:none;color:var(--ouro);line-height:1.05;font-family:'Playfair Display',Georgia,serif;font-size:19px;letter-spacing:.06em}
+.marca small{display:block;font-family:Montserrat,sans-serif;font-size:9.5px;letter-spacing:.42em}
+.hdir{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--mut)}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:22px;margin-bottom:16px}
+.centro{max-width:430px;margin:30px auto}
+.eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);font-weight:600}
+.mut{color:var(--mut)}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+input,select,textarea{width:100%;background:#111;border:1px solid var(--linha);color:var(--tx);border-radius:10px;padding:11px 12px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ouro)}
+textarea{min-height:80px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ouro);color:#141414;border:0;border-radius:10px;padding:11px 18px;font:600 14.5px Montserrat,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:#d4b57c}
+.btn.sec{background:transparent;color:var(--ouro);border:1px solid var(--ouro)}
+.btn.peq{padding:7px 12px;font-size:13px}
+.btn.zap{background:#25D366;color:#0b2914}
+.btn:disabled{opacity:.5;cursor:default}
+.link{background:none;border:0;color:var(--ouro);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.esp{justify-content:space-between}
+.msg{padding:10px 12px;border-radius:10px;font-size:14px;margin-top:12px;display:none}
+.msg.ok{display:block;background:#18291d;color:var(--ok)}
+.msg.erro{display:block;background:#2d1a17;color:var(--erro)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{border-top:1px solid var(--linha);padding:12px 0}
+.lista li:first-child{border-top:0}
+.cli-item{cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.cli-item:hover .nome{color:var(--ouro)}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--linha);color:var(--mut);white-space:nowrap}
+.tag.ok{color:var(--ok);border-color:#35503d}
+.tag.pend{color:var(--warn);border-color:#5a4a26}
+.etapa{font-family:'Playfair Display',Georgia,serif;font-size:22px;color:var(--ouro)}
+.tl{position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--linha)}
+.tl li{position:relative}
+.tl li:after{content:"";position:absolute;left:-20px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--ouro)}
+.data{font-size:12.5px;color:var(--mut)}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grade{grid-template-columns:1fr}}
+.busca{position:relative}
+.busca input{padding-left:36px}
+.busca svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--mut)}
+.oculto{display:none!important}
+footer{text-align:center;color:#7d776d;font-size:13px;padding:24px}
+footer b{color:var(--tx);font-weight:600} footer em{color:var(--ouro);font-style:normal;font-weight:600}
+.voltar{font-size:13.5px;margin-bottom:12px;display:inline-block}
+.wa-ic{width:18px;height:18px}
+</style>
+</head>
+<body>
+<header>
+  <a class="marca" href="./">MARTINS &amp; MARTINS<small>ADVOCACIA</small></a>
+  <div class="hdir"><span id="quem"></span><button class="btn sec peq oculto" id="sair" type="button">Sair</button></div>
+</header>
+<main>
+
+<!-- carregando -->
+<div id="vCarregando" class="centro mut" style="text-align:center">Carregando...</div>
+
+<!-- login -->
+<section id="vLogin" class="centro oculto">
+  <div class="card">
+    <div class="eyebrow">Área do cliente</div>
+    <h2 style="margin:6px 0 4px">Acompanhe o seu caso</h2>
+    <p class="mut" style="margin:0 0 6px;font-size:14px">Entre com o e-mail e a senha cadastrados pelo escritório.</p>
+    <form id="fLogin">
+      <label for="lEmail">E-mail</label><input id="lEmail" type="email" autocomplete="username" required>
+      <label for="lSenha">Senha</label><input id="lSenha" type="password" autocomplete="current-password" required>
+      <div style="margin-top:16px" class="linha esp"><button class="btn" type="submit">Entrar</button><button class="link" type="button" id="esqueci">Esqueci a senha</button></div>
+    </form>
+    <div class="msg" id="mLogin"></div>
+  </div>
+  <p class="mut" style="font-size:13.5px;text-align:center">Primeiro acesso? Você recebe um e-mail do escritório com o link para criar a sua senha. Não recebeu? <a href="#" id="zapLogin">Fale com o escritório</a>.</p>
+</section>
+
+<!-- cliente -->
+<section id="vCliente" class="oculto">
+  <div class="eyebrow">Área do cliente</div>
+  <h1 style="margin:4px 0 18px" id="cNome">Olá!</h1>
+  <div class="card">
+    <div class="mut" style="font-size:13px">Etapa atual do seu caso</div>
+    <div class="etapa" id="cEtapa">Em análise</div>
+    <div class="mut" style="font-size:14px;margin-top:4px" id="cAssunto"></div>
+  </div>
+  <div class="grade">
+    <div class="card">
+      <h3 style="margin-bottom:8px">Andamento</h3>
+      <ul class="lista tl" id="cAnd"></ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:4px">Documentos</h3>
+      <p class="mut" style="font-size:13.5px;margin:0 0 6px">O que o escritório precisa receber de você.</p>
+      <ul class="lista" id="cDocs"></ul>
+    </div>
+  </div>
+  <div class="card linha esp">
+    <span>Dúvidas sobre o seu caso?</span>
+    <a class="btn zap" id="cZap" target="_blank" rel="noopener"></a>
+  </div>
+</section>
+
+<!-- painel das advogadas -->
+<section id="vPainel" class="oculto">
+  <div id="pLista">
+    <div class="linha esp" style="margin-bottom:14px">
+      <div><div class="eyebrow">Painel do escritório</div><h1 style="margin-top:4px">Clientes</h1></div>
+      <button class="btn" id="novoCli" type="button">+ Cadastrar cliente</button>
+    </div>
+    <div class="card oculto" id="fNovoBox">
+      <h3>Cadastrar cliente</h3>
+      <p class="mut" style="font-size:13.5px;margin:4px 0 0">O cliente recebe um e-mail para criar a própria senha.</p>
+      <form id="fNovo">
+        <div class="grade" style="gap:0 14px">
+          <div><label for="nNome">Nome completo</label><input id="nNome" required></div>
+          <div><label for="nEmail">E-mail</label><input id="nEmail" type="email" required></div>
+          <div><label for="nTel">WhatsApp</label><input id="nTel" inputmode="tel" placeholder="(19) 99999-9999"></div>
+          <div><label for="nAssunto">Assunto do caso</label><input id="nAssunto" placeholder="Ex.: Aposentadoria por idade"></div>
+        </div>
+        <div class="linha" style="margin-top:16px"><button class="btn" type="submit">Cadastrar e enviar convite</button><button class="btn sec" type="button" id="cancNovo">Cancelar</button></div>
+      </form>
+      <div class="msg" id="mNovo"></div>
+    </div>
+    <div class="card">
+      <div class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pBusca" placeholder="Buscar cliente por nome, e-mail ou assunto"></div>
+      <ul class="lista" id="pClientes" style="margin-top:8px"></ul>
+    </div>
+  </div>
+
+  <div id="pDet" class="oculto">
+    <button class="link voltar" id="pVoltar" type="button">‹ Voltar para clientes</button>
+    <div class="card">
+      <div class="linha esp"><div><h2 id="dNome"></h2><div class="mut" style="font-size:14px" id="dInfo"></div></div>
+      <button class="btn sec peq" id="dConvite" type="button">Reenviar convite</button></div>
+      <div class="grade" style="gap:0 14px;margin-top:6px">
+        <div><label for="dEtapa">Etapa atual (o cliente vê)</label><input id="dEtapa" placeholder="Ex.: Aguardando perícia do INSS"></div>
+        <div><label for="dAssunto">Assunto do caso</label><input id="dAssunto"></div>
+      </div>
+      <div style="margin-top:12px"><button class="btn peq" id="dSalvar" type="button">Salvar etapa</button></div>
+      <div class="msg" id="mDet"></div>
+    </div>
+    <div class="grade">
+      <div class="card">
+        <h3>Andamento</h3>
+        <form id="fAnd">
+          <div class="grade" style="gap:0 10px"><div><label for="aData">Data</label><input id="aData" type="date" required></div>
+          <div><label for="aOrigem">Origem</label><select id="aOrigem"><option>Escritório</option><option>INSS</option><option>Justiça do Trabalho</option><option>Justiça Federal</option><option>Empresa</option><option>Outro</option></select></div></div>
+          <label for="aTexto">O que aconteceu (o cliente vê)</label><textarea id="aTexto" required></textarea>
+          <div style="margin-top:10px"><button class="btn peq" type="submit">Adicionar andamento</button></div>
+        </form>
+        <ul class="lista tl" id="dAnd" style="margin-top:14px"></ul>
+      </div>
+      <div class="card">
+        <h3>Documentos</h3>
+        <form id="fDoc" class="linha" style="margin-top:10px;flex-wrap:nowrap"><input id="docNome" placeholder="Ex.: Carteira de trabalho" required><button class="btn peq" type="submit">Pedir</button></form>
+        <ul class="lista" id="dDocs" style="margin-top:10px"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Desenvolvido por <b>Day</b><em>IA</em></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+// Endereço do envio de documentos para o Google Drive (preencher quando a Dra. Patrícia mandar o link /exec)
+var DRIVE_URL = '';
+var ZAP = '5519992469619';
+var WAI = '<svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.85 9.85 0 0 0 12.04 2Zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>';
+
+firebase.initializeApp(window.FIREBASE_CONFIG);
+var auth = firebase.auth(), db = firebase.firestore();
+auth.languageCode = 'pt';
+var $ = function(id){return document.getElementById(id)};
+var esc = function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var VIEWS = ['vCarregando','vLogin','vCliente','vPainel'];
+function ver(v){VIEWS.forEach(function(x){$(x).classList.toggle('oculto',x!==v)})}
+function aviso(el,txt,ok){var m=$(el);m.className='msg '+(ok?'ok':'erro');m.textContent=txt}
+function zapLink(t){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(t)}
+function fData(s){if(!s)return '';var p=String(s).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:s}
+function hoje(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+var ERROS = {'auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'E-mail ou senha incorretos.','auth/invalid-email':'E-mail inválido.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos e tente de novo.','auth/email-already-in-use':'Este e-mail já tem cadastro.','auth/network-request-failed':'Sem conexão com a internet.'};
+function erroTxt(e){return ERROS[e&&e.code]||'Não foi possível concluir. Tente de novo.'}
+
+$('zapLogin').href = zapLink('Olá! Sou cliente do escritório e preciso de ajuda para entrar na Área do cliente.');
+$('zapLogin').target = '_blank';
+$('sair').onclick = function(){auth.signOut()};
+
+// LOGIN
+$('fLogin').onsubmit = function(e){
+  e.preventDefault();
+  auth.signInWithEmailAndPassword($('lEmail').value.trim(),$('lSenha').value).catch(function(er){aviso('mLogin',erroTxt(er))});
+};
+$('esqueci').onclick = function(){
+  var em=$('lEmail').value.trim();
+  if(!em){aviso('mLogin','Digite o seu e-mail acima e clique de novo em "Esqueci a senha".');return}
+  auth.sendPasswordResetEmail(em).then(function(){aviso('mLogin','Se este e-mail tiver cadastro, você vai receber um link para criar uma nova senha. Confira também a caixa de spam.',true)}).catch(function(er){aviso('mLogin',erroTxt(er))});
+};
+
+// QUEM ESTÁ LOGADO
+var parar = [];
+function limpa(){parar.forEach(function(f){f()});parar=[]}
+auth.onAuthStateChanged(function(u){
+  limpa();
+  if(!u){$('quem').textContent='';$('sair').classList.add('oculto');ver('vLogin');return}
+  $('sair').classList.remove('oculto');
+  ver('vCarregando');
+  db.collection('equipe').doc(u.email.toLowerCase()).get().then(function(d){
+    if(d.exists){$('quem').textContent=d.data().nome||u.email;painel()}
+    else{$('quem').textContent=u.email;areaCliente(u)}
+  }).catch(function(){areaCliente(u)});
+});
+
+// ÁREA DO CLIENTE
+function areaCliente(u){
+  var ref=db.collection('clientes').doc(u.uid);
+  parar.push(ref.onSnapshot(function(d){
+    var c=d.exists?d.data():{};
+    $('cNome').textContent='Olá, '+((c.nome||'').split(' ')[0]||'cliente')+'!';
+    $('cEtapa').textContent=c.etapa||'Em análise';
+    $('cAssunto').textContent=c.assunto?('Assunto: '+c.assunto):'';
+    $('cZap').innerHTML=WAI+' Falar com o escritório';
+    $('cZap').href=zapLink('Olá! Sou '+(c.nome||'cliente')+' e tenho uma dúvida sobre o meu caso.');
+    ver('vCliente');
+  },function(){ver('vCliente')}));
+  parar.push(ref.collection('andamentos').orderBy('data','desc').onSnapshot(function(s){
+    $('cAnd').innerHTML=s.empty?'<li class="mut">Assim que houver novidades, elas aparecem aqui.</li>':s.docs.map(function(x){var a=x.data();return '<li><div class="data">'+esc(fData(a.data))+' · '+esc(a.origem||'Escritório')+'</div><div>'+esc(a.texto)+'</div></li>'}).join('');
+  }));
+  parar.push(ref.collection('documentos').orderBy('criado','asc').onSnapshot(function(s){
+    $('cDocs').innerHTML=s.empty?'<li class="mut">Nenhum documento pendente no momento.</li>':s.docs.map(function(x){var o=x.data(),rec=o.status==='recebido';
+      var acao=rec?'':(DRIVE_URL?'<label class="btn peq" style="margin:0">Enviar arquivo<input type="file" class="oculto" data-doc="'+x.id+'" data-nome="'+esc(o.nome)+'" accept=".pdf,image/*"></label>':'<a class="btn zap peq" target="_blank" rel="noopener" href="'+zapLink('Olá! Segue o meu documento: '+o.nome+'.')+'">'+WAI+' Enviar pelo WhatsApp</a>');
+      return '<li class="linha esp"><span>'+esc(o.nome)+' <span class="tag '+(rec?'ok':'pend')+'">'+(rec?'Recebido':'Pendente')+'</span></span>'+acao+'</li>'}).join('');
+    document.querySelectorAll('#cDocs input[type=file]').forEach(function(inp){inp.onchange=function(){enviaArquivo(u,inp)}});
+  }));
+}
+function enviaArquivo(u,inp){
+  var f=inp.files[0];if(!f)return;
+  if(f.size>25*1024*1024){alert('O arquivo é muito grande (máximo 25 MB).');return}
+  var lb=inp.parentNode;lb.firstChild.textContent='Enviando...';
+  var r=new FileReader();
+  r.onload=function(){
+    u.getIdToken().then(function(tk){
+      return fetch(DRIVE_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:tk,nomeCliente:$('cNome').textContent.replace('Olá, ','').replace('!',''),nomeArquivo:inp.dataset.nome+' - '+f.name,tipo:f.type,arquivo:String(r.result).split(',')[1]})});
+    }).then(function(x){return x.json()}).then(function(j){
+      if(!j.ok)throw new Error(j.erro);
+      return db.collection('clientes').doc(u.uid).collection('documentos').doc(inp.dataset.doc).update({status:'recebido',recebidoEm:hoje(),viaSite:true});
+    }).catch(function(e){lb.firstChild.textContent='Enviar arquivo';alert((e&&e.message)||'Não foi possível enviar agora. Tente de novo ou envie pelo WhatsApp.')});
+  };
+  r.readAsDataURL(f);
+}
+
+// PAINEL DAS ADVOGADAS
+var CLIENTES=[], atual=null, pararDet=[];
+function painel(){
+  ver('vPainel');mostraLista();
+  parar.push(db.collection('clientes').orderBy('nome').onSnapshot(function(s){CLIENTES=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});listaClientes()}));
+}
+function listaClientes(){
+  var q=$('pBusca').value.trim().toLowerCase();
+  var l=CLIENTES.filter(function(c){return !q||[c.nome,c.email,c.assunto].join(' ').toLowerCase().indexOf(q)>=0});
+  $('pClientes').innerHTML=l.length?l.map(function(c){return '<li class="cli-item" data-id="'+c.id+'"><div><div class="nome">'+esc(c.nome)+'</div><div class="mut" style="font-size:13px">'+esc(c.assunto||c.email)+'</div></div><span class="tag">'+esc(c.etapa||'Em análise')+'</span></li>'}).join(''):'<li class="mut">'+(CLIENTES.length?'Nenhum cliente encontrado.':'Nenhum cliente cadastrado ainda. Clique em "Cadastrar cliente".')+'</li>';
+  document.querySelectorAll('.cli-item').forEach(function(li){li.onclick=function(){abreCliente(li.dataset.id)}});
+}
+$('pBusca').oninput=listaClientes;
+function mostraLista(){pararDet.forEach(function(f){f()});pararDet=[];atual=null;$('pDet').classList.add('oculto');$('pLista').classList.remove('oculto')}
+$('pVoltar').onclick=mostraLista;
+$('novoCli').onclick=function(){$('fNovoBox').classList.remove('oculto');$('mNovo').className='msg';$('nNome').focus()};
+$('cancNovo').onclick=function(){$('fNovoBox').classList.add('oculto');$('fNovo').reset()};
+
+// cadastra o cliente sem deslogar a advogada: usa uma segunda conexão
+var app2=firebase.initializeApp(window.FIREBASE_CONFIG,'cadastro');
+function senhaAleatoria(){var a=new Uint8Array(24);crypto.getRandomValues(a);return Array.from(a,function(b){return ('0'+b.toString(16)).slice(-2)}).join('')+'Aa1!'}
+$('fNovo').onsubmit=function(e){
+  e.preventDefault();
+  var nome=$('nNome').value.trim(),email=$('nEmail').value.trim().toLowerCase(),btn=e.submitter||$('fNovo').querySelector('button');
+  btn.disabled=true;
+  app2.auth().createUserWithEmailAndPassword(email,senhaAleatoria()).then(function(cr){
+    var uid=cr.user.uid;
+    return db.collection('clientes').doc(uid).set({nome:nome,email:email,tel:$('nTel').value.trim(),assunto:$('nAssunto').value.trim(),etapa:'Em análise',criado:firebase.firestore.FieldValue.serverTimestamp()})
+      .then(function(){return app2.auth().signOut()})
+      .then(function(){return auth.sendPasswordResetEmail(email)})
+      .then(function(){aviso('mNovo','Cliente cadastrado! '+nome+' vai receber um e-mail para criar a senha.',true);$('fNovo').reset();});
+  }).catch(function(er){aviso('mNovo',erroTxt(er))}).then(function(){btn.disabled=false});
+};
+
+function abreCliente(id){
+  var c=CLIENTES.find(function(x){return x.id===id});if(!c)return;
+  atual=id;$('pLista').classList.add('oculto');$('pDet').classList.remove('oculto');$('mDet').className='msg';
+  $('dNome').textContent=c.nome;$('dInfo').textContent=[c.email,c.tel].filter(Boolean).join(' · ');
+  $('dEtapa').value=c.etapa||'';$('dAssunto').value=c.assunto||'';$('aData').value=hoje();
+  var ref=db.collection('clientes').doc(id);
+  pararDet.push(ref.collection('andamentos').orderBy('data','desc').onSnapshot(function(s){
+    $('dAnd').innerHTML=s.empty?'<li class="mut">Nenhum andamento ainda.</li>':s.docs.map(function(x){var a=x.data();return '<li><div class="linha esp"><span class="data">'+esc(fData(a.data))+' · '+esc(a.origem)+'</span><button class="link" data-del="'+x.id+'" type="button">Apagar</button></div><div>'+esc(a.texto)+'</div></li>'}).join('');
+    document.querySelectorAll('#dAnd [data-del]').forEach(function(b){b.onclick=function(){if(confirm('Apagar este andamento?'))ref.collection('andamentos').doc(b.dataset.del).delete()}});
+  }));
+  pararDet.push(ref.collection('documentos').orderBy('criado','asc').onSnapshot(function(s){
+    $('dDocs').innerHTML=s.empty?'<li class="mut">Nenhum documento pedido.</li>':s.docs.map(function(x){var o=x.data(),rec=o.status==='recebido';return '<li class="linha esp"><span>'+esc(o.nome)+' <span class="tag '+(rec?'ok':'pend')+'">'+(rec?'Recebido'+(o.viaSite?' pelo site':''):'Pendente')+'</span></span><span class="linha"><button class="btn sec peq" data-st="'+x.id+'" data-v="'+(rec?'pendente':'recebido')+'" type="button">'+(rec?'Voltar para pendente':'Marcar recebido')+'</button><button class="link" data-dd="'+x.id+'" type="button">Apagar</button></span></li>'}).join('');
+    document.querySelectorAll('#dDocs [data-st]').forEach(function(b){b.onclick=function(){ref.collection('documentos').doc(b.dataset.st).update({status:b.dataset.v,recebidoEm:b.dataset.v==='recebido'?hoje():null})}});
+    document.querySelectorAll('#dDocs [data-dd]').forEach(function(b){b.onclick=function(){if(confirm('Apagar este documento da lista?'))ref.collection('documentos').doc(b.dataset.dd).delete()}});
+  }));
+}
+$('dSalvar').onclick=function(){if(!atual)return;db.collection('clientes').doc(atual).update({etapa:$('dEtapa').value.trim(),assunto:$('dAssunto').value.trim()}).then(function(){aviso('mDet','Salvo! O cliente já vê a etapa atualizada.',true)}).catch(function(er){aviso('mDet',erroTxt(er))})};
+$('dConvite').onclick=function(){var c=CLIENTES.find(function(x){return x.id===atual});if(!c)return;auth.sendPasswordResetEmail(c.email).then(function(){aviso('mDet','Convite reenviado para '+c.email+'.',true)}).catch(function(er){aviso('mDet',erroTxt(er))})};
+$('fAnd').onsubmit=function(e){e.preventDefault();if(!atual)return;db.collection('clientes').doc(atual).collection('andamentos').add({data:$('aData').value,origem:$('aOrigem').value,texto:$('aTexto').value.trim(),criado:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){$('aTexto').value=''})};
+$('fDoc').onsubmit=function(e){e.preventDefault();if(!atual)return;db.collection('clientes').doc(atual).collection('documentos').add({nome:$('docNome').value.trim(),status:'pendente',criado:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){$('docNome').value=''})};
+</script>
+</body>
+</html>

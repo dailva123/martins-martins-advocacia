@@ -88,7 +88,7 @@ footer b{color:var(--tx);font-weight:600} footer em{color:var(--ouro);font-style
     </form>
     <div class="msg" id="mLogin"></div>
   </div>
-  <p class="mut" style="font-size:13.5px;text-align:center">Primeiro acesso? Você recebe um e-mail do escritório com o link para criar a sua senha. Não recebeu? <a href="#" id="zapLogin">Fale com o escritório</a>.</p>
+  <p class="mut" style="font-size:13.5px;text-align:center">Primeiro acesso? Você recebe um e-mail do escritório com o link para criar a sua senha. A senha precisa ter pelo menos 8 caracteres, com letra maiúscula, letra minúscula e número. Não recebeu? <a href="#" id="zapLogin">Fale com o escritório</a>.</p>
 </section>
 
 <!-- cliente -->
@@ -199,7 +199,7 @@ function aviso(el,txt,ok){var m=$(el);m.className='msg '+(ok?'ok':'erro');m.text
 function zapLink(t){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(t)}
 function fData(s){if(!s)return '';var p=String(s).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:s}
 function hoje(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
-var ERROS = {'auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'E-mail ou senha incorretos.','auth/invalid-email':'E-mail inválido.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos e tente de novo.','auth/email-already-in-use':'Este e-mail já tem cadastro.','auth/network-request-failed':'Sem conexão com a internet.'};
+var ERROS = {'auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'E-mail ou senha incorretos.','auth/invalid-email':'E-mail inválido.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos e tente de novo.','auth/email-already-in-use':'Este e-mail já tem cadastro.','auth/network-request-failed':'Sem conexão com a internet.','auth/password-does-not-meet-requirements':'A sua senha precisa ser mais forte. Clique em "Esqueci a senha" para criar uma nova, com pelo menos 8 caracteres, letra maiúscula, letra minúscula e número.'};
 function erroTxt(e){return ERROS[e&&e.code]||'Não foi possível concluir. Tente de novo.'}
 
 $('zapLogin').href = zapLink('Olá! Sou cliente do escritório e preciso de ajuda para entrar na Área do cliente.');

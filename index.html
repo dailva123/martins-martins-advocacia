@@ -734,7 +734,7 @@ $('btnResc').onclick=function(){
   h+='<p class="nota">Memória de cálculo: salário ÷ 30 por dia; aviso-prévio de 30 dias + 3 por ano completo (até 90), projetado para 13º e férias quando indenizado; meses com 15 dias ou mais contam como inteiros; FGTS estimado em 8% do salário por mês, com 13º, quando não informado. Não inclui descontos de INSS e IR, horas extras, adicionais nem regras de convenção coletiva. Resultado informativo, sem conclusão jurídica sobre o seu caso.</p>'+fale;
   $('rResc').innerHTML=h;
 };
-$('btnTrct').onclick=function(){var t='Olá! Fiz a simulação de rescisão no site do escritório Martins & Martins e gostaria de enviar o meu TRCT para conferência.';window.open('https://wa.me/'+ZAP+'?text='+encodeURIComponent(t),'_blank','noopener')};
+$('btnTrct').onclick=function(){var t='Olá! Fiz a simulação de rescisão no site do escritório Martins & Martins e gostaria de enviar o meu TRCT para conferência.';window.open('https://wa.me/'+ZAP_STELLA+'?text='+encodeURIComponent(t),'_blank','noopener')};
 function alertaSimples(m){var x=document.createElement('div');x.textContent=m;x.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1B1A18;color:#EDE8E0;border:1px solid #B59A6A;padding:12px 16px;border-radius:14px;font-size:14px;z-index:60;max-width:88vw;text-align:center';document.body.appendChild(x);setTimeout(function(){x.remove()},4200)}
 
 /* ===== custo para a empresa ===== */
@@ -770,7 +770,10 @@ function portal(k){document.querySelectorAll('#abasPortal button').forEach(funct
 
 
 /* ===== janelas e botões ===== */
-var ZAP='5519992469619'; // número do escritório com DDD, ex.: 5519999999999 (a informar)
+var ZAP_PATRICIA='5519992469619'; // empresas
+var ZAP_STELLA='5519992469619'; // trabalhadores e aposentados (trocar pelo número da Dra. Stella)
+var ZAP=ZAP_PATRICIA;
+function zapDe(emp){return emp?ZAP_PATRICIA:ZAP_STELLA}
 function abre(h){$('modC').innerHTML=h;$('mod').hidden=false;document.body.style.overflow='hidden';var f=$('modC').querySelector('input,button');if(f)try{f.focus()}catch(e){}}
 function fecha(){$('mod').hidden=true;document.body.style.overflow=''}
 document.querySelectorAll('[data-fecha]').forEach(function(b){b.onclick=fecha});
@@ -802,18 +805,16 @@ function agendar(pre){
     if(falta){$('aErr').textContent='Falta informar '+falta+'.';return}
     var resp=A==='Para minha empresa'?'Dra. Patrícia':'Dra. Stella';
     var txt='Olá! Gostaria de agendar um atendimento pelo site do escritório Martins & Martins.\nAssunto: '+A+'\nFormato: '+F+'\nDia: '+D+' às '+H+'\nNome: '+N+'\nWhatsApp: '+T+($('aParte').value.trim()?'\nOutra parte: '+$('aParte').value.trim():'');
-    abre('<h3>Quase pronto!</h3><p class="mut">Toque no botão para enviar o seu pedido ao escritório. A '+resp+' confirma o horário pelo WhatsApp.</p><div class="resumo"><div><b>Assunto</b>'+esc(A)+'</div><div><b>Com</b>'+resp+'</div><div><b>Formato</b>'+esc(F)+'</div><div><b>Quando</b>'+esc(D)+' às '+esc(H)+'</div><div><b>WhatsApp</b>'+esc(T)+'</div></div><a class="btn" id="agZap" target="_blank" rel="noopener" href="https://wa.me/'+ZAP+'?text='+encodeURIComponent(txt)+'">Enviar pedido pelo WhatsApp</a>');
+    abre('<h3>Quase pronto!</h3><p class="mut">Toque no botão para enviar o seu pedido ao escritório. A '+resp+' confirma o horário pelo WhatsApp.</p><div class="resumo"><div><b>Assunto</b>'+esc(A)+'</div><div><b>Com</b>'+resp+'</div><div><b>Formato</b>'+esc(F)+'</div><div><b>Quando</b>'+esc(D)+' às '+esc(H)+'</div><div><b>WhatsApp</b>'+esc(T)+'</div></div><a class="btn" id="agZap" target="_blank" rel="noopener" href="https://wa.me/'+zapDe(A==='Para minha empresa')+'?text='+encodeURIComponent(txt)+'">Enviar pedido pelo WhatsApp</a>');
   };
 }
 
 function zap(){
   var A=['Aposentadoria e INSS','Rescisão e direitos do trabalhador','Assunto da minha empresa','Outro assunto'];
-  abre('<h3>Falar pelo WhatsApp</h3><p class="mut">Escolha o assunto e envie a mensagem pronta para o escritório.</p>'+chips('gZ',A,A[0])+'<div class="bolha" id="zMsg"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="zAbre" target="_blank" rel="noopener" href="#">Abrir o WhatsApp</a><button class="btn linha" id="zAg" type="button">Prefiro agendar</button></div><div class="demo-nota" id="zNota">'+''+'</div>');
+  abre('<h3>Falar pelo WhatsApp</h3><p class="mut">Escolha o assunto. A mensagem vai pronta para a advogada responsável.</p>'+chips('gZ',A,A[0])+'<p class="mut" id="zQuem" style="margin:12px 0 0"></p><div class="bolha" id="zMsg"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="zAbre" target="_blank" rel="noopener" href="#">Abrir o WhatsApp</a><button class="btn linha" id="zAg" type="button">Prefiro agendar</button></div>');
   function msg(a){return 'Olá! Vim pelo site do escritório Martins & Martins.\nGostaria de atendimento sobre: '+a+'.'}
-  $('gZ').dataset.v=A[0];$('zMsg').textContent=msg(A[0]);
-  ligaChips('gZ',function(a){$('zMsg').textContent=msg(a)});
-  function lk(){$('zAbre').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(msg($('gZ').dataset.v))}lk();$('gZ').addEventListener('click',function(){setTimeout(lk,0)});
-  $('zAbre').onclick=function(e){if(ZAP)return;e.preventDefault();{$('zNota').style.color='#8A6A2E';$('zNota').textContent='Pronto! Na versão final, o WhatsApp do escritório abre agora com esta mensagem. Falta só o número oficial.'}};
+  function lk(){var a=$('gZ').dataset.v,emp=a==='Assunto da minha empresa';$('zMsg').textContent=msg(a);$('zQuem').textContent='Atendimento com a '+(emp?'Dra. Patrícia':'Dra. Stella');$('zAbre').href='https://wa.me/'+zapDe(emp)+'?text='+encodeURIComponent(msg(a))}
+  $('gZ').dataset.v=A[0];ligaChips('gZ',lk);lk();
   $('zAg').onclick=function(){agendar()};
 }
 
@@ -864,7 +865,7 @@ function fim(){
     if(D.obs)fala(D.obs);
     bot(['Agora é só escolher como prefere seguir. Se tiver documentos, você pode mandar direto na conversa do WhatsApp. A advogada analisa o caso e te orienta.'],function(){
       O.innerHTML='';var txt='Olá! Fiz a triagem pelo site do escritório Martins & Martins.\n'+linhas().map(function(x){return x[0]+': '+x[1]}).join('\n');
-      var a=document.createElement('a');a.className='pri';a.textContent='Enviar para a advogada pelo WhatsApp';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(txt);O.appendChild(a);
+      var a=document.createElement('a');a.className='pri';a.textContent='Enviar para a advogada pelo WhatsApp';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+zapDe(D.tipo==='Empresa')+'?text='+encodeURIComponent(txt);O.appendChild(a);
       var b1=document.createElement('button');b1.type='button';b1.textContent='Agendar atendimento';b1.onclick=function(){fechar();agendar(D.tipo==='Empresa'?'Para minha empresa':(D.assunto==='Aposentadoria ou INSS'?'Aposentadoria e INSS':'Direitos do trabalhador'))};O.appendChild(b1);
       var b2=document.createElement('button');b2.type='button';b2.textContent='Recomeçar';b2.onclick=comeca;O.appendChild(b2);
     })})}
